@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Spartan:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import url("../css/montserrat.css");
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Spartan", sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 html {
@@ -88,6 +88,21 @@ button.white {
 
 body {
   width: 100%;
+}
+
+/* Home fades in after a successful login (only when arriving with ?from=login) */
+body.arrive {
+  animation: arrive-fade-in 0.6s ease both;
+}
+
+@keyframes arrive-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Hidden until the page has loaded, so nothing pops in during the fade */
+html.arrive-hidden body {
+  opacity: 0;
 }
 
 /* Header Start */

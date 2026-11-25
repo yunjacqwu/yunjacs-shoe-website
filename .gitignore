@@ -10,3 +10,6 @@ config.local.php
 
 # Installed front-end packages (run npm install in adminpanel/)
 adminpanel/node_modules/
+
+# Root npm packages (Montserrat font files are copied to css/fonts)
+node_modules/

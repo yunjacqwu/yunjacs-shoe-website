@@ -3,7 +3,7 @@
 
     <footer class="section-p1" <?= isset($footerStyle) ? 'style="' . $footerStyle . '"' : '' ?>>
       <div class="col">
-        <img class="logo" src="../img/yunjac3.png" alt="" style="/* padding-left: 35px;  */width: 180px; height: auto;" />
+        <img class="logo" src="../img/shoe-logo.svg" alt="SHOE" style="width: 150px; height: auto;" />
       </div>
 
       <div class="col">
@@ -36,14 +36,14 @@
         <h4>Coming Soon In Mobile</h4>
         <p>From App Store or Google Play</p>
         <div class="row">
-          <img src="../img/pay/app.jpg" alt="" />
-          <img src="../img/pay/play.jpg" alt="" />
+          <img src="../design/assets/app 1.png" alt="" />
+          <img src="../design/assets/play 1.png" alt="" />
         </div>
         <p>Secured Payment Gateways</p>
         <img src="../img/pay/pay.png" alt="" />
       </div>
 
       <div class="copyright">
-        <p style="margin-top: 13px;">®️ 2023, Tech etc - yunjac's Ecommerce</p>
+        <p style="margin-top: 13px;">®️ 2023, Tech etc - Shoe Ecommerce</p>
       </div>
     </footer>

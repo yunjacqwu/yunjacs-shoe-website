@@ -1,0 +1,25 @@
+{
+  "name": "yunjac-shoe-website",
+  "version": "1.0.0",
+  "description": "PHP + MySQL online shoe store with a customer storefront (`web/`) and an admin panel (`adminpanel/`).",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yunjacqwu/yunjacs-shoe-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/yunjacqwu/yunjacs-shoe-website/issues"
+  },
+  "homepage": "https://github.com/yunjacqwu/yunjacs-shoe-website#readme",
+  "private": "true",
+  "dependencies": {
+    "@fontsource/montserrat": "5.3.0"
+  }
+}

@@ -1,6 +1,13 @@
 <?php
     session_start();
     require "config.php";
+    if($_SERVER['REQUEST_METHOD'] === 'GET') {
+        if(empty($_SESSION['splash_ok'])) {
+            header('location: splash.php?next=register.php');
+            exit;
+        }
+        unset($_SESSION['splash_ok']);
+    }
 
 ?>
 
@@ -16,11 +23,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="css/login.css">
 </head>
-<body>
+<body class="<?= ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['intro'])) ? 'intro' : '' ?>">
     <div class="wrapper">
         <div class="container main flex-column position-relative">
             <div class="row">
-                <div class="col-md-6 side-image" id="sideImage">
+                <div class="col-md-6 side-image" style="background-image: url('img/login1.jpg')">
                     <!-------Image-------->
                 </div>
                 <div class="col-md-6 right flex-colimn">
@@ -131,38 +138,5 @@
         </div>
     </div>
 
-    <script>
-    const images = [
-        'img/login1.jpg',
-        'img/login2.jpg',
-        'img/login3.jpg',
-        'img/login4.jpg'
-    ];
-
-    let currentIndex = 0;
-    const sideImage = document.getElementById('sideImage');
-
-    function changeImage() {
-        // Fade out current image
-        sideImage.classList.add('fade-out');
-
-        setTimeout(() => {
-            // Change the image once fade out is complete
-            currentIndex = (currentIndex + 1) % images.length;
-            sideImage.style.backgroundImage = `url('${images[currentIndex]}')`;
-
-            // Fade in new image
-            sideImage.classList.remove('fade-out');
-        }, 1000); // This timeout should match the CSS transition duration
-    }
-
-    // Change image every 5 seconds
-    setInterval(changeImage, 5000);
-
-    // Initial image load
-    window.onload = () => {
-        sideImage.style.backgroundImage = `url('${images[currentIndex]}')`;
-    };
-    </script>
 </body>
 </html>

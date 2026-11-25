@@ -2,7 +2,7 @@
 
     <section id="header"style="padding-top: 12px; padding-bottom: 12px;">
       <a href="indexu.php">
-        <img src="../img/yunjac.png" class="logo" alt="" style="padding-left: 20px; width: 160px; height: auto;" />
+        <img src="../img/shoe-logo.svg" class="logo" alt="SHOE" style="padding-left: 20px; width: 120px; height: auto;" />
       </a>
       <div>
         <ul id="navbar">

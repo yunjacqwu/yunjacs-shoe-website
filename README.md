@@ -42,6 +42,7 @@ PHP + MySQL online shoe store with a customer storefront (`web/`) and an admin p
 
 ## Layout
 
+- `splash.php`: opening splash, shown once per session before login and register
 - `login.php`, `register.php`, `logout.php`: account pages
 - `web/`: storefront (shop, product detail, cart, checkout, order history)
 - `adminpanel/`: admin dashboard, products, categories, users, orders
