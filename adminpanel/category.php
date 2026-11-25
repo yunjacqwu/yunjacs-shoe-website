@@ -1,9 +1,5 @@
 <?php
-    session_start();
-    if(!isset($_SESSION['login'])) {
-      header('location: ../login.php');
-      exit;
-    }
+    require 'includes/auth.php';
     include('../config.php');
     /* require "session.php"; */
     include('includes/header.php');
@@ -144,8 +140,8 @@
                                                         </td>
                                                         <td><?= $cateitem['created_at']; ?></td>
                                                         <td>
-                                                            <a href="category-edit.php?id=<?php echo $cateitem['id']; ?>" class="btn btn-info btn-sm">Edit</a>
-                                                            <button type="button" value="<?php echo $cateitem['id']; ?>" class="btn btn-danger btn-sm deletebtn">Delete</button>
+                                                            <a href="category-edit.php?id=<?php echo htmlspecialchars($cateitem['id']); ?>" class="btn btn-info btn-sm">Edit</a>
+                                                            <button type="button" value="<?php echo htmlspecialchars($cateitem['id']); ?>" class="btn btn-danger btn-sm deletebtn">Delete</button>
                                                         </td>
                                                     </tr>
                                                 <?php

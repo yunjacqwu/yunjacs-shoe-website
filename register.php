@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="../bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
@@ -62,29 +61,27 @@
                 <?php
                     if(isset($_POST['submitbtn']))
                     {
-                        $name = mysqli_real_escape_string($con, $_POST['name']);
-                        $phone = mysqli_real_escape_string($con, $_POST['phone']);
-                        $email = mysqli_real_escape_string($con, $_POST['email']);
-                        $password = mysqli_real_escape_string($con, $_POST['password']);
-                        $cpassword = mysqli_real_escape_string($con, $_POST['cpassword']);
-                        
+                        $name = $_POST['name'];
+                        $phone = $_POST['phone'];
+                        $email = $_POST['email'];
+                        $password = $_POST['password'];
+                        $cpassword = $_POST['cpassword'];
+
                         // Memeriksa Email Sudah Terdaftar
-                        $select = "SELECT email FROM users WHERE email = '$email'";
-                        $result = mysqli_query($con, $select);
-                        
+                        $result = mysqli_stmt_get_result(db_exec($con, "SELECT email FROM users WHERE email = ?", 's', [$email]));
+
                         if(mysqli_num_rows($result) > 0) {
                             //Email Sudah Terdaftar
                             ?>
                             <div class="alert alert-danger" role="alert">
-                                Email already axist!
+                                Email already exists!
                             </div>
                             <?php
                         }
                         else 
                         {   
                             // Memeriksa apakah Username sudah terdaftar
-                            $select = "SELECT name FROM users WHERE name = '$name'";
-                            $result = mysqli_query($con, $select);
+                            $result = mysqli_stmt_get_result(db_exec($con, "SELECT name FROM users WHERE name = ?", 's', [$name]));
 
                             if(mysqli_num_rows($result) > 0) {
                                 // Username sudah terdaftar
@@ -98,8 +95,7 @@
                             else
                             {   
                                 // Memeriksa apakah phone sudah terdaftar
-                                $select = "SELECT phone FROM users WHERE phone = '$phone'";
-                                $result = mysqli_query($con, $select);
+                                $result = mysqli_stmt_get_result(db_exec($con, "SELECT phone FROM users WHERE phone = ?", 's', [$phone]));
 
                                 if(mysqli_num_rows($result) > 0) {
                                     // Phone sudah terdaftar
@@ -123,8 +119,7 @@
                                         // Hash password
                                         $password = password_hash($password, PASSWORD_DEFAULT);
 
-                                        $insert = "INSERT INTO users (name, phone, email, password, role) VALUES('$name', '$phone', '$email', '$password', 'user')";
-                                        mysqli_query($con, $insert);
+                                        db_exec($con, "INSERT INTO users (name, phone, email, password, role) VALUES (?, ?, ?, ?, 'user')", 'ssss', [$name, $phone, $email, $password]);
                                         header('location:login.php');
                                     }
                                 }

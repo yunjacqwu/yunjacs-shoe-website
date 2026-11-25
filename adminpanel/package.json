@@ -1,0 +1,24 @@
+{
+  "name": "yunjac-admin-assets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Front-end libraries used by the admin panel. Run `npm install` here; files land in node_modules/.",
+  "dependencies": {
+    "bootstrap": "3.4.1",
+    "bootstrap-datepicker": "1.9.0",
+    "bootstrap-daterangepicker": "2.1.27",
+    "datatables.net-bs": "1.10.19",
+    "fastclick": "1.0.6",
+    "font-awesome": "4.7.0",
+    "ionicons": "2.0.1",
+    "jquery": "3.4.1",
+    "jquery-knob": "1.2.11",
+    "jquery-slimscroll": "1.3.8",
+    "jquery-sparkline": "2.4.0",
+    "jquery-ui-dist": "1.12.1",
+    "jvectormap": "1.2.2",
+    "moment": "2.24.0",
+    "morris.js": "0.5.0",
+    "raphael": "2.3.0"
+  }
+}

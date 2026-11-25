@@ -3,7 +3,7 @@
 
   // Periksa apakah pengguna sudah login
   if(!isset($_SESSION['login'])) {
-      header('location: login.php'); // Redirect ke halaman login jika belum login
+      header('location: ../login.php'); // Redirect ke halaman login jika belum login
       exit;
   }
 
@@ -197,114 +197,10 @@
             <button class="checkoutBtn" type="submit" id="checkoutButton" disabled>Checkout</button>
         </form>
     </section>
-
-    <footer class="section-p1" style="margin-top: 110px;">
-      <div class="col">
-        <img class="logo" src="../img/yunjac3.png" alt="" style="/* padding-left: 35px;  */width: 180px; height: auto;" />
-      </div>
-
-      <div class="col">
-        <h4>Contact</h4>
-        <p><strong>Address: </strong> 562 Wellington Road, Street 32, San Francisco</p>
-        <p><strong>Phone: </strong> +01 2222 365 /(+91) 01 2345 6789</p>
-        <p><strong>Hours: </strong> 10:00 - 20.00, Mon - Sat</p>
-        <div class="follow">
-          <h4>Follow Us</h4>
-          <div class="icon">
-            <i class="fa-brands fa-facebook"></i>
-            <i class="fa-brands fa-twitter"></i>
-            <i class="fa-brands fa-instagram"></i>
-            <i class="fa-brands fa-tiktok"></i>
-            <i class="fa-brands fa-discord"></i>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <h4>About</h4>
-        <a href="#">About Us</a>
-        <a href="#">Delivery Information</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms & Conditions</a>
-        <a href="#">Contact Us</a>
-      </div>
-
-      <div class="col install">
-        <h4>Coming Soon In Mobile</h4>
-        <p>From App Store or Google Play</p>
-        <div class="row">
-          <img src="../img/pay/app.jpg" alt="" />
-          <img src="../img/pay/play.jpg" alt="" />
-        </div>
-        <p>Secured Payment Gateways</p>
-        <img src="../img/pay/pay.png" alt="" />
-      </div>
-
-      <div class="copyright">
-        <p style="margin-top: 13px;">®️ 2023, Tech etc - yunjac's Ecommerce</p>
-      </div>
-    </footer>
+    <?php $footerStyle = 'margin-top: 110px;'; include __DIR__ . '/includes/footer.php'; ?>
 
 
-    <script src="script.js"></script>
-    <script>
-    var logoutDropdown = document.getElementById("logout-dropdown");
-    logoutDropdown.addEventListener("click", function() {
-      var dropdownMenu = this.querySelector(".dropdown-menu");
-      dropdownMenu.style.display = dropdownMenu.style.display === "none" ? "block" : "none";
-    });
-    </script>
-    <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      var categoryBtn = document.getElementById('categoryBtn');
-      var categoryDropdown = document.getElementById('categoryDropdown');
-
-      // Menambahkan event listener untuk mengubah tampilan dropdown saat tombol "Category" diklik
-      categoryBtn.addEventListener('click', function() {
-        if (categoryDropdown.style.display === 'none') {
-          categoryDropdown.style.display = 'block';
-        } else {
-          categoryDropdown.style.display = 'none';
-        }
-      });
-    });
-    </script>
-    <script>
-      // Menutup dropdown saat kursor bergerak keluar dari area dropdown
-      document.querySelector('.dropdown-content').addEventListener('mouseleave', function() {
-        this.style.display = 'none';
-      });
-
-      // Membuka dropdown saat kursor bergerak ke dalam area dropdown
-      document.querySelector('.dropdown').addEventListener('mouseenter', function() {
-        document.querySelector('.dropdown-content').style.display = 'block';
-      });
-    </script>
-    <script>
-      var dropdown = document.querySelector('.dropdown');
-      var dropdownContent = document.querySelector('.dropdown-content');
-
-      dropdown.addEventListener('mouseenter', function() {
-        dropdownContent.style.display = 'block';
-      });
-
-      dropdown.addEventListener('mouseleave', function() {
-        // Cek apakah kursor berada di dalam dropdown atau dropdown content
-        if (!isCursorInside(dropdown) && !isCursorInside(dropdownContent)) {
-          dropdownContent.style.display = 'none';
-        }
-      });
-
-      function isCursorInside(element) {
-        var rect = element.getBoundingClientRect();
-        return (
-          rect.top <= event.clientY &&
-          event.clientY <= rect.bottom &&
-          rect.left <= event.clientX &&
-          event.clientX <= rect.right
-        );
-      }
-    </script>
+    <?php include __DIR__ . '/includes/scripts.php'; ?>
     <script>
     document.getElementById('checkoutForm').addEventListener('input', function() {
         var phone = document.getElementById('phone').value;

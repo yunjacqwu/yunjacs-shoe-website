@@ -116,6 +116,7 @@ CREATE TABLE `products` (
   `price` varchar(191) NOT NULL,
   `offerprice` varchar(191) NOT NULL,
   `tax` varchar(191) NOT NULL,
+  `weight` varchar(191) NOT NULL DEFAULT '',
   `quantity` int(11) NOT NULL,
   `image` varchar(191) NOT NULL,
   `status` tinyint(4) NOT NULL COMMENT '0=show, 1=hide',

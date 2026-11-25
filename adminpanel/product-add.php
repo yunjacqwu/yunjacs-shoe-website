@@ -1,9 +1,5 @@
 <?php
-    session_start();
-    if(!isset($_SESSION['login'])) {
-      header('location: ../login.php');
-      exit;
-    }
+    require 'includes/auth.php';
     /* require "session.php"; */
     include('../config.php');
     include('includes/header.php');
@@ -124,7 +120,7 @@
                                                 ?>
                                                 <select name="category_id" class="form-control">
                                                     <?php foreach($query_run as $item) { ?>
-                                                            <option value="<?= $item['id'] ?>"><?= $item['name'] ?></option>
+                                                            <option value="<?= htmlspecialchars($item['id']) ?>"><?= htmlspecialchars($item['name']) ?></option>
                                                     <?php } ?>
                                                 </select>
                                                 <?php

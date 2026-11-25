@@ -3,13 +3,13 @@
 
   // Periksa apakah pengguna sudah login
   if(!isset($_SESSION['login'])) {
-      header('location: login.php'); // Redirect ke halaman login jika belum login
+      header('location: ../login.php'); // Redirect ke halaman login jika belum login
       exit;
   }
 
   include('../config.php');
   $name = htmlspecialchars($_GET['name']);
-  $queryProduct = mysqli_query($con, "SELECT * FROM products WHERE name='$name'");
+  $queryProduct = mysqli_stmt_get_result(db_exec($con, "SELECT * FROM products WHERE name = ?", 's', [$_GET['name']]));
   $product = mysqli_fetch_array($queryProduct);
 
   $queryProductFeatured = mysqli_query($con, "SELECT * FROM products");
@@ -57,76 +57,30 @@
   </head>
 
   <body>
-    <section id="header" style="padding-top: 12px; padding-bottom: 12px;">
-      <a href="indexu.php">
-        <img src="../img/yunjac.png" class="logo" alt="" style="padding-left: 20px; width: 160px; height: auto;" />
-      </a>
-      <div>
-        <ul id="navbar">
-          <li><a href="indexu.php">Home</a></li>
-          <li><a class="active" href="shop.php">Shop</a></li>
-          <li class="dropdown">
-            <a href="#" class="dropbtn" id="categoryBtn">Category</a>
-            <div class="dropdown-content" id="categoryDropdown">
-              <!-- Tempat untuk menampilkan daftar kategori -->
-              <?php 
-              include_once "../config.php";
-
-              $query = "SELECT name FROM categories";
-              $result = mysqli_query($con,$query);
-
-              if(mysqli_num_rows($result) > 0) {
-                while ($row = mysqli_fetch_assoc($result)) {
-                  echo '<a href="#">' . $row["name"] . '</a>';
-                }
-              } else {
-                echo "No Categories Found!";
-              }
-              ?>
-            </div>
-          </li>
-          <li><a href="about.php">About</a></li>
-          <li><a href="contact.php">Contact</a></li>
-          <li id="lg-bag">
-            <a href="cart.php"><i class="fa-solid fa-bag-shopping"></i></a>
-          </li>
-          <li id="logout-dropdown">
-            <a href="#"><i class="bi bi-person-circle"></i></a>
-            <ul class="dropdown-menu">
-              <li><a href="../logout.php" >Log Out</a></li>
-            </ul>
-          </li>
-          <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
-        </ul>
-      </div>
-      <div id="mobile">
-        <a href="cart.php"><i class="fa-solid fa-bag-shopping"></i></a>
-        <i id="bar" class="fa-solid fa-bars"></i>
-      </div>
-    </section>
+    <?php $navActive = ''; include __DIR__ . '/includes/header.php'; ?>
 
     <section id="prodetails" class="section-p1 product_data">
       <div class="single-pro-image">
-        <img src="../adminpanel/uploads/product/<?php echo $product['image']; ?>" width="100%" id="Mai00nImg" alt="" style="border-radius: 10px;" />
+        <img src="../adminpanel/uploads/product/<?php echo htmlspecialchars($product['image']); ?>" width="100%" id="Mai00nImg" alt="" style="border-radius: 10px;" />
       </div>
 
       <div class="single-pro-details" style="padding-top: 10px;">
         <h6>Shop / Detail</h6>
-        <h4 style="padding-bottom: 0px;padding-top: 30px;"><?php echo $product['name']; ?></h4>
-        <h2 style="padding-top: 7px;padding-bottom: 25px;">Rp<?php echo $product['price']; ?></h2>
-        <h5>Stock Total: <?php echo $product['quantity']; ?></h5>
+        <h4 style="padding-bottom: 0px;padding-top: 30px;"><?php echo htmlspecialchars($product['name']); ?></h4>
+        <h2 style="padding-top: 7px;padding-bottom: 25px;">Rp<?php echo htmlspecialchars($product['price']); ?></h2>
+        <h5>Stock Total: <?php echo htmlspecialchars($product['quantity']); ?></h5>
         <div class="right">
           <div class="size">
             <p>Size :</p>
             <?php for($i = 40; $i <= 44; $i++): ?>
-                <div class="psize" onclick="selectSize(this)"><?php echo $i; ?></div>
+                <div class="psize" onclick="selectSize(this)"><?php echo htmlspecialchars($i); ?></div>
             <?php endfor; ?>
           </div>
           <div class="quantity">
             <p>Quantity</p>
             <button class="min" id="decrease-btn" onclick="decreaseQuantity()">-</button>
             <label for="quantity-input">
-              <input type="number" id="quantity-input" value="1" min="1" max="<?php echo $product['quantity']; ?>" readonly />
+              <input type="number" id="quantity-input" value="1" min="1" max="<?php echo htmlspecialchars($product['quantity']); ?>" readonly />
             </label>
             <button class="plus" id="increase-btn" onclick="increaseQuantity()">+</button>
           </div>
@@ -148,12 +102,12 @@
       <p>Summer Collection New Morden Design</p>
       <div class="pro-container">
         <?php foreach ($featuredProducts as $data){ ?>
-        <div class="pro" onclick="window.location.href='product-detail.php?name=<?php echo $data['name'];?>';">
-          <img src="../adminpanel/uploads/product/<?php echo $data['image']; ?>" alt="" />
+        <div class="pro" onclick="window.location.href='product-detail.php?name=<?php echo htmlspecialchars(rawurlencode($data['name'])); ?>';">
+          <img src="../adminpanel/uploads/product/<?php echo htmlspecialchars($data['image']); ?>" alt="" />
           <div class="des">
             <span>yunjac's</span>
-            <h5><?php echo $data['name']; ?></h5>
-            <h4>Rp<?php echo $data['price']; ?></h4>
+            <h5><?php echo htmlspecialchars($data['name']); ?></h5>
+            <h4>Rp<?php echo htmlspecialchars($data['price']); ?></h4>
           </div>
         </div>
         <?php } ?>
@@ -170,53 +124,7 @@
         <input type="text" placeholder="Your email address" />
       </div>
     </section> -->
-
-    <footer class="section-p1" style="margin-top: 110px;">
-      <div class="col">
-        <img class="logo" src="../img/yunjac3.png" alt="" style="/* padding-left: 35px;  */width: 180px; height: auto;" />
-      </div>
-
-      <div class="col">
-        <h4>Contact</h4>
-        <p><strong>Address: </strong> 562 Wellington Road, Street 32, San Francisco</p>
-        <p><strong>Phone: </strong> +01 2222 365 /(+91) 01 2345 6789</p>
-        <p><strong>Hours: </strong> 10:00 - 20.00, Mon - Sat</p>
-        <div class="follow">
-          <h4>Follow Us</h4>
-          <div class="icon">
-            <i class="fa-brands fa-facebook"></i>
-            <i class="fa-brands fa-twitter"></i>
-            <i class="fa-brands fa-instagram"></i>
-            <i class="fa-brands fa-tiktok"></i>
-            <i class="fa-brands fa-discord"></i>
-          </div>
-        </div>
-      </div>
-
-      <div class="col">
-        <h4>About</h4>
-        <a href="#">About Us</a>
-        <a href="#">Delivery Information</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms & Conditions</a>
-        <a href="#">Contact Us</a>
-      </div>
-
-      <div class="col install">
-        <h4>Coming Soon In Mobile</h4>
-        <p>From App Store or Google Play</p>
-        <div class="row">
-          <img src="../img/pay/app.jpg" alt="" />
-          <img src="../img/pay/play.jpg" alt="" />
-        </div>
-        <p>Secured Payment Gateways</p>
-        <img src="../img/pay/pay.png" alt="" />
-      </div>
-
-      <div class="copyright">
-        <p style="margin-top: 13px;">®️ 2023, Tech etc - yunjac's Ecommerce</p>
-      </div>
-    </footer>
+    <?php $footerStyle = 'margin-top: 110px;'; include __DIR__ . '/includes/footer.php'; ?>
 
     <script>
       var MainImg = document.getElementById("MainImg");
@@ -236,50 +144,7 @@
       };
     </script>
 
-    <script src="script.js"></script>
-    <script>
-    var logoutDropdown = document.getElementById("logout-dropdown");
-    logoutDropdown.addEventListener("click", function() {
-      var dropdownMenu = this.querySelector(".dropdown-menu");
-      dropdownMenu.style.display = dropdownMenu.style.display === "none" ? "block" : "none";
-    });
-  </script>
-  <script>
-      // Menutup dropdown saat kursor bergerak keluar dari area dropdown
-      document.querySelector('.dropdown-content').addEventListener('mouseleave', function() {
-        this.style.display = 'none';
-      });
-
-      // Membuka dropdown saat kursor bergerak ke dalam area dropdown
-      document.querySelector('.dropdown').addEventListener('mouseenter', function() {
-        document.querySelector('.dropdown-content').style.display = 'block';
-      });
-    </script>
-    <script>
-      var dropdown = document.querySelector('.dropdown');
-      var dropdownContent = document.querySelector('.dropdown-content');
-
-      dropdown.addEventListener('mouseenter', function() {
-        dropdownContent.style.display = 'block';
-      });
-
-      dropdown.addEventListener('mouseleave', function() {
-        // Cek apakah kursor berada di dalam dropdown atau dropdown content
-        if (!isCursorInside(dropdown) && !isCursorInside(dropdownContent)) {
-          dropdownContent.style.display = 'none';
-        }
-      });
-
-      function isCursorInside(element) {
-        var rect = element.getBoundingClientRect();
-        return (
-          rect.top <= event.clientY &&
-          event.clientY <= rect.bottom &&
-          rect.left <= event.clientX &&
-          event.clientX <= rect.right
-        );
-      }
-    </script>
+    <?php include __DIR__ . '/includes/scripts.php'; ?>
   <script>
     function increaseQuantity() {
       var input = document.getElementById("quantity-input");
@@ -317,12 +182,9 @@
   </script>
   <script>
   function addToCart() {
-        var name = "<?php echo $product['name']; ?>";
-        var price = "<?php echo $product['price']; ?>";
+        var productId = <?php echo (int)$product['id']; ?>;
         var quantity = document.getElementById("quantity-input").value;
         var size = selectedSize ? selectedSize.innerText : null;
-        var image = "<?php echo $product['image']; ?>";
-        var userId = <?php echo $_SESSION['user_id']; ?>;
 
         if (size) {
             var xhr = new XMLHttpRequest();
@@ -333,7 +195,7 @@
                     window.location.href = "cart.php";
                 }
             };
-            xhr.send("name=" + name + "&price=" + price + "&quantity=" + quantity + "&size=" + size + "&image=" + image + "&user_id=" + userId);
+            xhr.send("product_id=" + productId + "&quantity=" + encodeURIComponent(quantity) + "&size=" + encodeURIComponent(size));
         } else {
             alert("Please select a size.");
         }

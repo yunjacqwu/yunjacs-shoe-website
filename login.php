@@ -23,7 +23,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="../bootstrap/bootstrap.min.css">
     <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
@@ -61,9 +60,9 @@
                         $email = $_POST['email'];
                         $password = $_POST['password'];
 
-                        $result = mysqli_query($con, "SELECT * FROM users WHERE email = '$email'");
+                        $result = mysqli_stmt_get_result(db_exec($con, "SELECT * FROM users WHERE email = ?", 's', [$email]));
 
-                        //cek username 
+                        //cek username
                         if(mysqli_num_rows($result)===1){
                             //cek password
                             $row = mysqli_fetch_assoc($result);

@@ -1,9 +1,5 @@
 <?php
-    session_start();
-    if(!isset($_SESSION['login'])) {
-      header('location: ../login.php');
-      exit;
-    }
+    require 'includes/auth.php';
     /* require "session.php"; */
     include('../config.php');
     include('includes/header.php');
@@ -18,8 +14,7 @@
     if(isset($_GET['prod_id']))
     {
         $product_id = $_GET['prod_id'];
-        $query = "SELECT * FROM products WHERE id='$product_id'";
-        $query_run = mysqli_query($con, $query);
+        $query_run = mysqli_stmt_get_result(db_exec($con, "SELECT * FROM products WHERE id=?", 'i', [(int)$product_id]));
 
         if(mysqli_num_rows($query_run) > 0)
         {
@@ -124,7 +119,7 @@
                         </div>
                         <div class="card-body">
                             <form action="code.php" method="POST" enctype="multipart/form-data">
-                                <input type="hidden" name="product_id" value="<?= $prodItem['id'] ?>">
+                                <input type="hidden" name="product_id" value="<?= htmlspecialchars($prodItem['id']) ?>">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label>Select Category</label>
@@ -138,8 +133,8 @@
                                                 <select name="category_id" required class="form-control">
                                                     <option value="">Select Category</option>
                                                     <?php foreach($query_run as $item) { ?>
-                                                            <option value="<?= $item['id'] ?>"<?= $prodItem['category_id'] == $item['id'] ? 'selected':'' ?>>
-                                                                <?= $item['name'] ?>
+                                                            <option value="<?= htmlspecialchars($item['id']) ?>"<?= $prodItem['category_id'] == $item['id'] ? 'selected':'' ?>>
+                                                                <?= htmlspecialchars($item['name']) ?>
                                                             </option>
                                                     <?php } ?>
                                                 </select>
@@ -150,43 +145,49 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label>Product Name</label>
-                                            <input type="text" name="name" class="form-control" value="<?= $prodItem['name'] ?>" required placeholder="Enter Product Name">
+                                            <input type="text" name="name" class="form-control" value="<?= htmlspecialchars($prodItem['name']) ?>" required placeholder="Enter Product Name">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Small Description</label>
-                                            <textarea name="small_description" class="form-control" rows="3" placeholder="Enter Small Description"><?= $prodItem['small_description'] ?></textarea>
+                                            <textarea name="small_description" class="form-control" rows="3" placeholder="Enter Small Description"><?= htmlspecialchars($prodItem['small_description']) ?></textarea>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Long Description</label>
-                                            <textarea name="long_description" class="form-control" required rows="3" placeholder="Enter Long Description"><?= $prodItem['long_description'] ?></textarea>
+                                            <textarea name="long_description" class="form-control" required rows="3" placeholder="Enter Long Description"><?= htmlspecialchars($prodItem['long_description']) ?></textarea>
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Price</label>
-                                            <input type="text" name="price" value="<?= $prodItem['price'] ?>" class="form-control" required placeholder="Enter Price">
+                                            <input type="text" name="price" value="<?= htmlspecialchars($prodItem['price']) ?>" class="form-control" required placeholder="Enter Price">
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Offer Price</label>
-                                            <input type="text" name="offerprice" value="<?= $prodItem['offerprice'] ?>" class="form-control" required placeholder="Enter Offer Price">
+                                            <input type="text" name="offerprice" value="<?= htmlspecialchars($prodItem['offerprice']) ?>" class="form-control" required placeholder="Enter Offer Price">
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Tax</label>
-                                            <input type="text" name="tax" value="<?= $prodItem['tax'] ?>" class="form-control" required placeholder="Enter TAX">
+                                            <input type="text" name="tax" value="<?= htmlspecialchars($prodItem['tax']) ?>" class="form-control" required placeholder="Enter TAX">
                                         </div>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label>Quantity</label>
-                                            <input type="text" name="quantity" value="<?= $prodItem['quantity'] ?>" class="form-control" required placeholder="Enter Quantity">
+                                            <input type="text" name="quantity" value="<?= htmlspecialchars($prodItem['quantity']) ?>" class="form-control" required placeholder="Enter Quantity">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Weight</label>
+                                            <input type="text" name="weight" value="<?= htmlspecialchars($prodItem['weight']) ?>" class="form-control" required placeholder="Enter Weight">
                                         </div>
                                     </div>
                                     <div class="col-md-3">
@@ -199,9 +200,9 @@
                                         <div class="form-group">
                                             <label>Upload Image</label>
                                             <input type="file" name="image" class="form-control">
-                                            <input type="hidden" name="old_image" value="<?= $prodItem['image'] ?>">
+                                            <input type="hidden" name="old_image" value="<?= htmlspecialchars($prodItem['image']) ?>">
                                         </div>
-                                        <img src="uploads/product/<?= $prodItem['image'] ?>" width="50px" height="50px" alt="Image">
+                                        <img src="uploads/product/<?= htmlspecialchars($prodItem['image']) ?>" width="50px" height="50px" alt="Image">
                                     </div>
                                     <!-- <div class="col-md-4">
                                         <div class="form-group">

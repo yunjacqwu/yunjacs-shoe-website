@@ -1,9 +1,5 @@
 <?php
-    session_start();
-    if(!isset($_SESSION['login'])) {
-      header('location: ../login.php');
-      exit;
-    }
+    require 'includes/auth.php';
     include('../config.php');
     include('includes/header.php');
     include('includes/topbar.php');
@@ -146,15 +142,15 @@
                                             {
                                                 ?>
                                                 <tr>
-                                                    <td><?php echo $row['id'];  ?></td>
-                                                    <td><?php echo $row['name'];  ?></td>
-                                                    <td><?php echo $row['email'];  ?></td>
-                                                    <td><?php echo $row['phone'];  ?></td>
-                                                    <td><?php echo $row['role']; ?></td>
+                                                    <td><?php echo htmlspecialchars($row['id']); ?></td>
+                                                    <td><?php echo htmlspecialchars($row['name']); ?></td>
+                                                    <td><?php echo htmlspecialchars($row['email']); ?></td>
+                                                    <td><?php echo htmlspecialchars($row['phone']); ?></td>
+                                                    <td><?php echo htmlspecialchars($row['role']); ?></td>
 
                                                     <td>
-                                                        <a href="registered-edit.php?user_id=<?php echo $row['id']; ?>" class="btn btn-info btn-sm">Edit</a>
-                                                        <button type="button" value="<?php echo $row['id']; ?>" class="btn btn-danger btn-sm deletebtn">Delete</button>
+                                                        <a href="registered-edit.php?user_id=<?php echo htmlspecialchars($row['id']); ?>" class="btn btn-info btn-sm">Edit</a>
+                                                        <button type="button" value="<?php echo htmlspecialchars($row['id']); ?>" class="btn btn-danger btn-sm deletebtn">Delete</button>
                                                     </td>
                                                 </tr>
                                                 <?php

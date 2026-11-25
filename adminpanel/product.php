@@ -1,9 +1,5 @@
 <?php
-    session_start();
-    if(!isset($_SESSION['login'])) {
-      header('location: ../login.php');
-      exit;
-    }
+    require 'includes/auth.php';
     include('../config.php');
     /* require "session.php"; */
     include('includes/header.php');
@@ -141,8 +137,8 @@
                                                         </td>
                                                         <td><?= $prod_item['created_at']; ?></td>
                                                         <td>
-                                                            <a href="product-edit.php?prod_id=<?php echo $prod_item['id']; ?>" class="btn btn-info btn-sm">Edit</a>
-                                                            <button type="button" value="<?php echo $prod_item['id']; ?>" class="btn btn-danger btn-sm deletebtn">Delete</button>
+                                                            <a href="product-edit.php?prod_id=<?php echo htmlspecialchars($prod_item['id']); ?>" class="btn btn-info btn-sm">Edit</a>
+                                                            <button type="button" value="<?php echo htmlspecialchars($prod_item['id']); ?>" class="btn btn-danger btn-sm deletebtn">Delete</button>
                                                         </td>
                                                     </tr>
                                                 <?php

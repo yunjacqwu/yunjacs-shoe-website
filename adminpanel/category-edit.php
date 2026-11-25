@@ -1,9 +1,5 @@
 <?php
-    session_start();
-    if(!isset($_SESSION['login'])) {
-      header('location: ../login.php');
-      exit;
-    }
+    require 'includes/auth.php';
     include('../config.php');
     include('includes/header.php');
     include('includes/topbar.php');
@@ -42,8 +38,7 @@
                                     if(isset($_GET['id']))
                                     {
                                         $cate_id = $_GET['id'];
-                                        $query = "SELECT * FROM categories WHERE id='$cate_id'";
-                                        $query_run = mysqli_query($con, $query);
+                                        $query_run = mysqli_stmt_get_result(db_exec($con, "SELECT * FROM categories WHERE id=?", 'i', [(int)$cate_id]));
                                         
                                         foreach($query_run as $item) : 
                                         ?>

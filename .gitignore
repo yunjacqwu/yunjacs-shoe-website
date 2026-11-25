@@ -1,0 +1,12 @@
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and local overrides
+*.log
+config.local.php
+
+# Installed front-end packages (run npm install in adminpanel/)
+adminpanel/node_modules/

@@ -103,6 +103,12 @@
           </a>
         </li>
         <li class="nav-item">
+          <a href="orders.php">
+            <i class="fa fa-shopping-cart"></i>
+            <span>Orders</span>
+          </a>
+        </li>
+        <li class="nav-item">
           <a href="registered.php">
             <i class="fa fa-users"></i>
             <span>Registered Users</span>

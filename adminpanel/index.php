@@ -1,10 +1,7 @@
 <?php
-    session_start();
-    if(!isset($_SESSION['login'])) {
-      header('location: ../login.php');
-      exit;
-    }
-    /* require "session.php"; */
+    require 'includes/auth.php';
+    include('../config.php');
+    $totals = mysqli_fetch_assoc(mysqli_query($con, "SELECT (SELECT COUNT(*) FROM orders) AS orders, (SELECT COALESCE(SUM(subtotal), 0) FROM orders) AS revenue, (SELECT COUNT(*) FROM products) AS products, (SELECT COUNT(*) FROM users WHERE role = 'user') AS users"));
     include('includes/header.php');
     include('includes/topbar.php');
     include('includes/sidebar.php');
@@ -32,9 +29,9 @@
           <!-- small box -->
           <div class="small-box bg-aqua">
             <div class="inner">
-              <h3>150</h3>
+              <h3><?= (int)$totals['orders'] ?></h3>
 
-              <p>New Orders</p>
+              <p>Total Orders</p>
             </div>
             <div class="icon">
               <i class="ion ion-bag"></i>
@@ -47,9 +44,9 @@
           <!-- small box -->
           <div class="small-box bg-green">
             <div class="inner">
-              <h3>53<sup style="font-size: 20px">%</sup></h3>
+              <h3>Rp<?= number_format($totals['revenue'], 0, ',', '.') ?></h3>
 
-              <p>Bounce Rate</p>
+              <p>Total Revenue</p>
             </div>
             <div class="icon">
               <i class="ion ion-stats-bars"></i>
@@ -62,9 +59,9 @@
           <!-- small box -->
           <div class="small-box bg-yellow">
             <div class="inner">
-              <h3>44</h3>
+              <h3><?= (int)$totals['users'] ?></h3>
 
-              <p>User Registrations</p>
+              <p>Registered Users</p>
             </div>
             <div class="icon">
               <i class="ion ion-person-add"></i>
@@ -77,9 +74,9 @@
           <!-- small box -->
           <div class="small-box bg-red">
             <div class="inner">
-              <h3>65</h3>
+              <h3><?= (int)$totals['products'] ?></h3>
 
-              <p>Unique Visitors</p>
+              <p>Products</p>
             </div>
             <div class="icon">
               <i class="ion ion-pie-graph"></i>

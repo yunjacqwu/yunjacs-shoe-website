@@ -1,9 +1,5 @@
 <?php
-    session_start();
-    if(!isset($_SESSION['login'])) {
-      header('location: ../login.php');
-      exit;
-    }
+    require 'includes/auth.php';
     include('../config.php');
     include('includes/header.php');
     include('includes/topbar.php');
@@ -45,30 +41,29 @@
                                                 if(isset($_GET['user_id'])) 
                                                 {
                                                     $user_id = $_GET["user_id"];
-                                                    $query = "SELECT * FROM users WHERE id = '$user_id' LIMIT 1";
-                                                    $query_run = mysqli_query($con, $query);
+                                                    $query_run = mysqli_stmt_get_result(db_exec($con, "SELECT * FROM users WHERE id = ? LIMIT 1", 'i', [(int)$user_id]));
 
                                                     if(mysqli_num_rows($query_run) > 0)
                                                     {
                                                         foreach($query_run as $row)
                                                         {
                                                             ?>
-                                                                <input type="hidden" name="user_id" value="<?php echo $row['id'] ?>">
+                                                                <input type="hidden" name="user_id" value="<?php echo htmlspecialchars($row['id']); ?>">
                                                                 <div class="form-group">
                                                                     <label for="">Name</label>
-                                                                    <input type="text" name="name" value="<?php echo $row['name'] ?>" class="form-control" placeholder="Name">
+                                                                    <input type="text" name="name" value="<?php echo htmlspecialchars($row['name']); ?>" class="form-control" placeholder="Name">
                                                                 </div>
                                                                 <div class="form-group">
                                                                     <label for="">Phone Number</label>
-                                                                    <input type="text" name="phone" value="<?php echo $row['phone'] ?>" class="form-control" placeholder="Phone Number">
+                                                                    <input type="text" name="phone" value="<?php echo htmlspecialchars($row['phone']); ?>" class="form-control" placeholder="Phone Number">
                                                                 </div>
                                                                 <div class="form-group">
                                                                     <label for="">Email</label>
-                                                                    <input type="email" name="email" value="<?php echo $row['email'] ?>" class="form-control" placeholder="Email">
+                                                                    <input type="email" name="email" value="<?php echo htmlspecialchars($row['email']); ?>" class="form-control" placeholder="Email">
                                                                 </div>
                                                                 <div class="form-group">
                                                                     <label for="">Password</label>
-                                                                    <input type="password" name="password" value="<?php echo $row['password'] ?>" class="form-control" placeholder="Password">
+                                                                    <input type="password" name="password" value="" class="form-control" placeholder="Leave blank to keep current password">
                                                                 </div>
                                                                 <div class="form-group">
                                                                     <label for="">Give Role</label>
