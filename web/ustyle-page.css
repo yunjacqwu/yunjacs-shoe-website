@@ -58,7 +58,7 @@ button.normal {
   cursor: pointer;
   border: none;
   outline: none;
-  transition: 0.2s;
+  transition: all var(--hover-time) var(--hover-ease);
 }
 
 button.submit {
@@ -71,7 +71,7 @@ button.submit {
   cursor: pointer;
   border: none;
   outline: none;
-  transition: 0.2s;
+  transition: all var(--hover-time) var(--hover-ease);
 }
 
 button.white {
@@ -83,7 +83,7 @@ button.white {
   cursor: pointer;
   border: 1px solid #fff;
   outline: none;
-  transition: 0.2s;
+  transition: all var(--hover-time) var(--hover-ease);
 }
 
 body {
@@ -137,7 +137,7 @@ html.arrive-hidden body {
   font-size: 16px;
   font-weight: 600;
   color: #1a1a1a;
-  transition: 0.3s ease;
+  transition: all var(--hover-time) var(--hover-ease);
 }
 
 #navbar li a:hover,
@@ -197,7 +197,6 @@ html.arrive-hidden body {
 
 .dropdown-menu li a:hover {
   color: #000;
-  font-weight: bold;
 }
 
 #mobile {
@@ -249,7 +248,7 @@ html.arrive-hidden body {
   background-color: transparent;
   cursor: pointer;
   outline: none;
-  transition: 0.2s;
+  transition: all var(--hover-time) var(--hover-ease);
 }
 
 #feature {
@@ -269,9 +268,6 @@ html.arrive-hidden body {
   margin: 15px 0;
 }
 
-#feature .fe-box:hover {
-  box-shadow: 10px 10px 54px rgba(70, 62, 221, 0.1);
-}
 #feature .fe-box img {
   width: 100%;
   margin-bottom: 10px;
@@ -323,13 +319,10 @@ html.arrive-hidden body {
   cursor: pointer;
   box-shadow: 20px 20px 30px rgba(0, 0, 0, 0, 0.02);
   margin: 15px 0;
-  transition: 0.3s ease;
+  transition: all var(--hover-time) var(--hover-ease);
   position: relative;
 }
 
-#home1 .pro:hover {
-  box-shadow: 10px 10px 54px rgba(70, 62, 221, 0.1);
-}
 
 #home1 .pro img {
   width: 100%;
@@ -398,13 +391,10 @@ html.arrive-hidden body {
   cursor: pointer;
   box-shadow: 20px 20px 30px rgba(0, 0, 0, 0, 0.02);
   margin: 15px 0;
-  transition: 0.3s ease;
+  transition: all var(--hover-time) var(--hover-ease);
   position: relative;
 }
 
-#shop1 .pro:hover {
-  box-shadow: 10px 10px 54px rgba(70, 62, 221, 0.1);
-}
 
 #shop1 .pro img {
   width: 100%;
@@ -474,13 +464,10 @@ html.arrive-hidden body {
   cursor: pointer;
   box-shadow: 20px 20px 30px rgba(0, 0, 0, 0, 0.02);
   margin: 15px 0;
-  transition: 0.3s ease;
+  transition: all var(--hover-time) var(--hover-ease);
   position: relative;
 }
 
-#product2 .pro:hover {
-  box-shadow: 10px 10px 54px rgba(70, 62, 221, 0.1);
-}
 
 #product2 .pro img {
   width: 100%;
@@ -875,7 +862,7 @@ footer .copyright {
   align-items: center;
   cursor: pointer;
   background-color: #f1f1f1;
-  transition: backgroud-color 0.3s ease;
+  transition: background-color var(--hover-time) var(--hover-ease), color var(--hover-time) var(--hover-ease);
 }
 
 #prodetails .single-pro-details .psize:hover {
@@ -924,7 +911,7 @@ footer .copyright {
   height: 30px;
   cursor: pointer;
   background-color: #f1f1f1;
-  transition: backgroud-color 0.3s ease;
+  transition: background-color var(--hover-time) var(--hover-ease), color var(--hover-time) var(--hover-ease);
 }
 
 #prodetails .single-pro-details .min:hover {
@@ -941,7 +928,7 @@ footer .copyright {
   height: 30px;
   cursor: pointer;
   background-color: #f1f1f1;
-  transition: backgroud-color 0.3s ease;
+  transition: background-color var(--hover-time) var(--hover-ease), color var(--hover-time) var(--hover-ease);
 }
 
 #prodetails .single-pro-details .plus:hover {
@@ -1047,7 +1034,7 @@ footer .copyright {
   color: #000;
   font-weight: 700;
   position: relative;
-  transition: 0.3s;
+  transition: all var(--hover-time) var(--hover-ease);
 }
 
 #blog .blog-details a::after {
@@ -1371,7 +1358,7 @@ footer .copyright {
     background-color: #e3e6f3;
     box-shadow: 0 40px 60px rgba(0, 0, 0, 0.1);
     padding: 80px 0 0 10px;
-    transition: 0.3s;
+    transition: all var(--hover-time) var(--hover-ease);
   }
 
   #navbar.active {
@@ -1637,4 +1624,79 @@ footer .copyright {
     width: 100%;
     padding: 20px;
   }
+}
+
+/* ==========================================================================
+   Hover system (storefront-wide). Keep every hover consistent:
+   one timing (300 ms, standard ease) and three behaviours.
+   - Cards and promo blocks: zoom in (scale 1.03) with a soft shadow.
+   - Buttons: lift 2px with a shadow; the color change comes from each button's own :hover rule.
+   - Links and icons: color change only.
+   Only transform, shadow and color animate; nothing changes size or font weight.
+   ========================================================================== */
+:root {
+  --hover-time: 0.3s;
+  --hover-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --hover-shadow-card: 0 12px 24px rgba(0, 0, 0, 0.18);
+  --hover-shadow-button: 0 8px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Cards and promo blocks */
+.pro,
+#feature .fe-box,
+.promo-box,
+.promo-tile {
+  position: relative;
+  transition: transform var(--hover-time) var(--hover-ease), box-shadow var(--hover-time) var(--hover-ease);
+}
+
+.pro:hover,
+#feature .fe-box:hover,
+.promo-box:hover,
+.promo-tile:hover {
+  z-index: 1; /* keeps the zoomed block above its neighbours */
+  transform: scale(1.03);
+  box-shadow: var(--hover-shadow-card);
+}
+
+/* Buttons */
+button.normal,
+button.submit,
+button.white,
+#banner button,
+#newsletter button,
+#coupon button,
+#subtotal button,
+#form-details form button,
+.hero-btn,
+.promo-btn,
+.checkoutBtn {
+  transition: transform var(--hover-time) var(--hover-ease), box-shadow var(--hover-time) var(--hover-ease),
+    background-color var(--hover-time) var(--hover-ease), color var(--hover-time) var(--hover-ease);
+}
+
+button.normal:hover,
+button.submit:hover,
+button.white:hover,
+#banner button:hover,
+#newsletter button:hover,
+#coupon button:hover,
+#subtotal button:hover,
+#form-details form button:hover,
+.hero-btn:hover,
+.promo-btn:hover,
+.checkoutBtn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--hover-shadow-button);
+}
+
+/* Links and icons */
+#navbar li a,
+.dropdown-menu li a,
+.dropdown-content a,
+footer a,
+footer .follow i,
+#blog .blog-details a,
+#prodetails .single-pro-details .psize {
+  transition: color var(--hover-time) var(--hover-ease), background-color var(--hover-time) var(--hover-ease);
 }
