@@ -25,6 +25,11 @@ PHP + MySQL online shoe store with a customer storefront (`web/`) and an admin p
    ```sql
    ALTER TABLE products ADD COLUMN weight varchar(191) NOT NULL DEFAULT '' AFTER tax;
    ```
+   For the checkout (billing details, notes, payment method, order code, status) also run the migration once:
+   ```bash
+   mysql -u root -p toko_online < migrations/001_checkout_fields.sql
+   ```
+   New installs already get these columns from `toko_online.sql`.
 5. Check the database connection in `config.php` (host, user, password, database name).
 6. Make an admin account. Register through the site, then:
    ```sql
@@ -54,5 +59,5 @@ PHP + MySQL online shoe store with a customer storefront (`web/`) and an admin p
 
 - All database access uses prepared statements through `db_exec()` in `config.php`.
 - Prices, product names and images are read from the database when adding to the cart; the browser's values are not trusted.
-- Checkout checks stock and runs in a transaction. Only `@gmail.com` addresses are accepted at checkout.
+- Checkout validates the billing details on the server, checks stock and runs in a transaction. One checkout creates one `orders` row per cart item, grouped by `order_code`.
 - If you delete `adminpanel/node_modules/`, run `npm install` in `adminpanel/` again before opening the admin panel.

@@ -81,14 +81,21 @@ INSERT INTO `categories` (`id`, `name`, `description`, `trending`, `status`, `cr
 
 CREATE TABLE `orders` (
   `id` int(11) NOT NULL,
+  `order_code` varchar(20) NOT NULL DEFAULT '',
   `user_id` int(11) NOT NULL,
   `product_id` int(11) NOT NULL,
   `quantity` int(11) NOT NULL,
   `subtotal` decimal(10,2) NOT NULL,
   `name` varchar(255) NOT NULL,
   `address` text NOT NULL,
+  `city` varchar(100) NOT NULL DEFAULT '',
+  `province` varchar(100) NOT NULL DEFAULT '',
+  `postal_code` varchar(10) NOT NULL DEFAULT '',
   `phone` varchar(13) NOT NULL,
   `email` varchar(255) NOT NULL,
+  `notes` text DEFAULT NULL,
+  `payment_method` varchar(20) NOT NULL DEFAULT 'cod',
+  `status` varchar(20) NOT NULL DEFAULT 'process',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -190,6 +197,7 @@ ALTER TABLE `categories`
 --
 ALTER TABLE `orders`
   ADD PRIMARY KEY (`id`),
+  ADD KEY `order_code` (`order_code`),
   ADD KEY `user_id` (`user_id`),
   ADD KEY `product_id` (`product_id`);
 
