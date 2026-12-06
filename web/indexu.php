@@ -24,6 +24,7 @@
 
     <link rel="stylesheet" href="ustyle-page.css?v=<?= filemtime(__DIR__ . '/ustyle-page.css') ?>" />
     <link rel="stylesheet" href="dropdowncat.css" />
+    <link rel="stylesheet" href="products.css?v=<?= filemtime(__DIR__ . '/products.css') ?>" />
     <link rel="stylesheet" href="home.css?v=<?= filemtime(__DIR__ . '/home.css') ?>" />
     <?php if(isset($_GET['from'])) { ?>
     <script>
