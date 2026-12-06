@@ -1,0 +1,243 @@
+/* Product detail page, following the Figma "Detail Prod" screen. Scoped to body.detail-page. */
+
+.detail-page {
+  --ink: #000000;
+  --muted: #6b6b6b;
+  --accent: #097642;
+  --control: #d9d9d9;
+  color: var(--ink);
+}
+
+.detail-page :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Two columns: photo on the left, details on the right */
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 64px;
+  align-items: start;
+  padding: 80px 8% 0;
+}
+
+.detail-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: contain;
+}
+
+.detail-info {
+  text-align: left;
+}
+
+/* The legacy stylesheet tints every paragraph slate; the Figma uses plain black here */
+.detail-info p,
+.detail-breadcrumb {
+  color: var(--ink);
+}
+
+.detail-info .cart-msg {
+  color: #b3261e;
+}
+
+.detail-breadcrumb {
+  margin: 0 0 28px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.detail-breadcrumb a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.detail-breadcrumb a:hover { color: var(--accent); }
+
+.detail-info h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.detail-price {
+  margin: 0 0 28px;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.detail-stock {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Size and quantity */
+.option-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.option-label {
+  min-width: 90px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.size-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.size-btn,
+.qty-btn {
+  min-width: 46px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--control);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--hover-time) var(--hover-ease), color var(--hover-time) var(--hover-ease);
+}
+
+.size-btn:hover,
+.qty-btn:hover {
+  background: #bdbdbd;
+}
+
+.size-btn.active,
+.size-btn.active:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--control);
+}
+
+.qty-btn {
+  min-width: 36px;
+  padding: 0;
+  background: transparent;
+  font-size: 18px;
+}
+
+.qty-btn:hover { background: #bdbdbd; }
+
+.qty input {
+  width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  -moz-appearance: textfield;
+}
+
+.qty input::-webkit-outer-spin-button,
+.qty input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Add to cart; the shared hover system in ustyle-page.css adds the lift */
+.detail-cart-btn {
+  margin-top: 12px;
+  min-height: 52px;
+  padding: 0 32px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.detail-cart-btn:not(:disabled):hover { background: #075f34; }
+
+.detail-cart-btn:disabled {
+  background: #9e9e9e;
+  cursor: not-allowed;
+}
+
+.cart-msg {
+  min-height: 24px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #b3261e;
+}
+
+/* Description */
+.detail-heading {
+  margin: 32px 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.detail-description p {
+  max-width: 560px;
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #1a1a1a;
+}
+
+/* Featured products */
+.detail-featured {
+  padding: 96px 8% 0;
+}
+
+.detail-featured > h2 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.detail-featured .section-sub {
+  margin: 0 0 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .detail {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 48px;
+  }
+  .detail-image img { max-height: 380px; }
+}
+
+@media (max-width: 600px) {
+  .detail,
+  .detail-featured { padding-left: 20px; padding-right: 20px; }
+  .detail-price { font-size: 30px; }
+  .detail-featured > h2 { font-size: 26px; }
+  .detail-featured { padding-top: 64px; }
+}

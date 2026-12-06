@@ -8,36 +8,24 @@
   }
 
   include('../config.php');
-  $name = htmlspecialchars($_GET['name']);
-  $queryProduct = mysqli_stmt_get_result(db_exec($con, "SELECT * FROM products WHERE name = ?", 's', [$_GET['name']]));
-  $product = mysqli_fetch_array($queryProduct);
 
-  $queryProductFeatured = mysqli_query($con, "SELECT * FROM products");
+  $product = mysqli_fetch_assoc(mysqli_stmt_get_result(db_exec($con, "SELECT * FROM products WHERE name = ?", 's', [$_GET['name'] ?? ''])));
+  if(!$product) {
+      // Unknown or missing product name: back to the shop
+      header('location: shop.php');
+      exit;
+  }
+  $inStock = (int)$product['quantity'] > 0;
 
-  // Menghitung jumlah total produk
-  $totalProducts = mysqli_num_rows($queryProductFeatured);
-
-  // Mencari indeks produk yang sedang ditampilkan
-  $currentProductIndex = 0;
-  for ($i = 0; $i < $totalProducts; $i++) {
-      if ($product['id'] == mysqli_fetch_array($queryProductFeatured)['id']) {
-          $currentProductIndex = $i;
-          break;
+  // Featured products: the next 4 products after this one, wrapping around to the start
+  $featured = [];
+  foreach(mysqli_stmt_get_result(db_exec($con, "SELECT id, name, price, image FROM products WHERE id > ? ORDER BY id ASC LIMIT 4", 'i', [(int)$product['id']])) as $row) {
+      $featured[] = $row;
+  }
+  if(count($featured) < 4) {
+      foreach(mysqli_stmt_get_result(db_exec($con, "SELECT id, name, price, image FROM products WHERE id < ? ORDER BY id ASC LIMIT ?", 'ii', [(int)$product['id'], 4 - count($featured)])) as $row) {
+          $featured[] = $row;
       }
-  }
-
-  // Mengatur indeks produk yang akan ditampilkan di featured product
-  $featuredIndexes = array();
-  for ($i = 1; $i <= 4; $i++) {
-      $featuredIndex = ($currentProductIndex + $i) % $totalProducts;
-      $featuredIndexes[] = $featuredIndex;
-  }
-
-  // Mengambil data produk yang akan ditampilkan di featured product
-  $featuredProducts = array();
-  foreach ($featuredIndexes as $index) {
-      mysqli_data_seek($queryProductFeatured, $index);
-      $featuredProducts[] = mysqli_fetch_array($queryProductFeatured);
   }
 ?>
 
@@ -47,163 +35,129 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>yunjac's | Detail</title>
+    <title>SHOE | <?= htmlspecialchars($product['name']) ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <link rel="stylesheet" href="ustyle-page.css?v=<?= filemtime(__DIR__ . '/ustyle-page.css') ?>" />
     <link rel="stylesheet" href="dropdowncat.css" />
-    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="products.css?v=<?= filemtime(__DIR__ . '/products.css') ?>" />
+    <link rel="stylesheet" href="detail.css?v=<?= filemtime(__DIR__ . '/detail.css') ?>" />
   </head>
 
-  <body>
+  <body class="detail-page">
     <?php $navActive = ''; include __DIR__ . '/includes/header.php'; ?>
 
-    <section id="prodetails" class="section-p1 product_data">
-      <div class="single-pro-image">
-        <img src="../adminpanel/uploads/product/<?php echo htmlspecialchars($product['image']); ?>" width="100%" id="Mai00nImg" alt="" style="border-radius: 10px;" />
+    <section id="detail" class="detail">
+      <div class="detail-image">
+        <img src="../adminpanel/uploads/product/<?= htmlspecialchars($product['image']) ?>" alt="<?= htmlspecialchars($product['name']) ?>" />
       </div>
 
-      <div class="single-pro-details" style="padding-top: 10px;">
-        <h6>Shop / Detail</h6>
-        <h4 style="padding-bottom: 0px;padding-top: 30px;"><?php echo htmlspecialchars($product['name']); ?></h4>
-        <h2 style="padding-top: 7px;padding-bottom: 25px;">Rp<?php echo htmlspecialchars($product['price']); ?></h2>
-        <h5>Stock Total: <?php echo htmlspecialchars($product['quantity']); ?></h5>
-        <div class="right">
-          <div class="size">
-            <p>Size :</p>
-            <?php for($i = 40; $i <= 44; $i++): ?>
-                <div class="psize" onclick="selectSize(this)"><?php echo htmlspecialchars($i); ?></div>
-            <?php endfor; ?>
-          </div>
-          <div class="quantity">
-            <p>Quantity</p>
-            <button class="min" id="decrease-btn" onclick="decreaseQuantity()">-</button>
-            <label for="quantity-input">
-              <input type="number" id="quantity-input" value="1" min="1" max="<?php echo htmlspecialchars($product['quantity']); ?>" readonly />
-            </label>
-            <button class="plus" id="increase-btn" onclick="increaseQuantity()">+</button>
+      <div class="detail-info">
+        <p class="detail-breadcrumb"><a href="shop.php">Shop</a> / Detail</p>
+        <h1><?= htmlspecialchars($product['name']) ?></h1>
+        <p class="detail-price">Rp<?= htmlspecialchars($product['price']) ?></p>
+        <p class="detail-stock">Stock Total: <?= htmlspecialchars($product['quantity']) ?></p>
+
+        <div class="option-row">
+          <span class="option-label" id="size-label">Size :</span>
+          <div class="size-list" role="group" aria-labelledby="size-label">
+            <?php for($i = 40; $i <= 44; $i++) { ?>
+            <button type="button" class="size-btn" aria-pressed="false"><?= $i ?></button>
+            <?php } ?>
           </div>
         </div>
- 
-        <button class="submit" id="add-to-cart-btn" onclick="addToCart()">Add To Cart</button>
 
-        <h4>Product Details</h4>
-        <div class="description-scroll-box">
-          <span><?php echo trim(htmlspecialchars($product['long_description'])); ?></span>
-          <span><?php echo trim(htmlspecialchars($product['small_description'])); ?></span>
+        <div class="option-row">
+          <span class="option-label" id="qty-label">Quantity :</span>
+          <div class="qty" role="group" aria-labelledby="qty-label">
+            <button type="button" class="qty-btn" id="decrease-btn" aria-label="Kurangi jumlah">&minus;</button>
+            <input type="number" id="quantity-input" value="1" min="1" max="<?= htmlspecialchars($product['quantity']) ?>" readonly aria-label="Jumlah" />
+            <button type="button" class="qty-btn" id="increase-btn" aria-label="Tambah jumlah">+</button>
+          </div>
+        </div>
+
+        <button type="button" class="detail-cart-btn" id="add-to-cart-btn"<?= $inStock ? '' : ' disabled' ?>><?= $inStock ? 'Add To Cart' : 'Out of stock' ?></button>
+        <p class="cart-msg" id="cart-msg" role="alert"></p>
+
+        <h2 class="detail-heading">Product Details</h2>
+        <div class="detail-description">
+          <p><?= trim(htmlspecialchars($product['long_description'])) ?></p>
+          <p><?= trim(htmlspecialchars($product['small_description'])) ?></p>
         </div>
       </div>
     </section>
 
-
-    <section id="product1" class="section-p1">
+    <?php if($featured) { ?>
+    <section id="product1" class="detail-featured">
       <h2>Featured Products</h2>
-      <p>Summer Collection New Morden Design</p>
+      <p class="section-sub">Summer Collection New Morden Design</p>
       <div class="pro-container">
-        <?php foreach ($featuredProducts as $data){ ?>
-        <div class="pro" onclick="window.location.href='product-detail.php?name=<?php echo htmlspecialchars(rawurlencode($data['name'])); ?>';">
-          <img src="../adminpanel/uploads/product/<?php echo htmlspecialchars($data['image']); ?>" alt="" />
+        <?php foreach($featured as $data) { ?>
+        <a class="pro" href="product-detail.php?name=<?= htmlspecialchars(rawurlencode($data['name'])) ?>">
+          <img src="../adminpanel/uploads/product/<?= htmlspecialchars($data['image']) ?>" alt="<?= htmlspecialchars($data['name']) ?>" />
           <div class="des">
-            <span>yunjac's</span>
-            <h5><?php echo htmlspecialchars($data['name']); ?></h5>
-            <h4>Rp<?php echo htmlspecialchars($data['price']); ?></h4>
+            <h5><?= htmlspecialchars($data['name']) ?></h5>
+            <h4>Rp<?= htmlspecialchars($data['price']) ?></h4>
           </div>
-        </div>
+        </a>
         <?php } ?>
       </div>
     </section>
+    <?php } ?>
 
-    <!-- <section id="newsletter" class="section-p1 section-m1">
-      <div class="newstext">
-        <h4>Sign Up For Newsletter</h4>
-        <p>Get E-mail updates about out latest shop and <span>special offers.</span></p>
-      </div>
-      <button href="../register.php" class="normal">Sign Up here</button>
-      <div class="form">
-        <input type="text" placeholder="Your email address" />
-      </div>
-    </section> -->
     <?php $footerStyle = 'margin-top: 110px;'; include __DIR__ . '/includes/footer.php'; ?>
 
-    <script>
-      var MainImg = document.getElementById("MainImg");
-      var smallimg = document.getElementsByClassName("small-img");
-
-      smallimg[0].onclick = function () {
-        MainImg.src = smallimg[0].src;
-      };
-      smallimg[1].onclick = function () {
-        MainImg.src = smallimg[1].src;
-      };
-      smallimg[2].onclick = function () {
-        MainImg.src = smallimg[2].src;
-      };
-      smallimg[3].onclick = function () {
-        MainImg.src = smallimg[3].src;
-      };
-    </script>
-
     <?php include __DIR__ . '/includes/scripts.php'; ?>
-  <script>
-    function increaseQuantity() {
-      var input = document.getElementById("quantity-input");
-      var value = parseInt(input.value);
-      var max = parseInt(input.max);
-      if (value < max) {
-        input.value = value + 1;
-      }
-    }
+    <script>
+      (function () {
+        var productId = <?= (int)$product['id'] ?>;
+        var sizeButtons = document.querySelectorAll('.size-btn');
+        var input = document.getElementById('quantity-input');
+        var cartBtn = document.getElementById('add-to-cart-btn');
+        var msg = document.getElementById('cart-msg');
+        var selected = null;
 
-    function decreaseQuantity() {
-      var input = document.getElementById("quantity-input");
-      var value = parseInt(input.value);
-      var min = parseInt(input.min);
-      if (value > min) {
-        input.value = value - 1;
-      }
-    }
-  </script>
-  <script>
-  let selectedSize = null;
-  function selectSize(element) {
-    if (element.classList.contains("active")) {
-      element.classList.remove("active");
-      selectedSize = null;
-    } else {
-      if (selectedSize) {
-        selectedSize.classList.remove("active");
-      }
+        // One size at a time; clicking the chosen size again clears it
+        sizeButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (selected) { selected.classList.remove('active'); selected.setAttribute('aria-pressed', 'false'); }
+            if (selected === btn) { selected = null; return; }
+            btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
+            selected = btn;
+            msg.textContent = '';
+          });
+        });
 
-      element.classList.add("active");
-      selectedSize = element;
-    }
-  }
-  </script>
-  <script>
-  function addToCart() {
-        var productId = <?php echo (int)$product['id']; ?>;
-        var quantity = document.getElementById("quantity-input").value;
-        var size = selectedSize ? selectedSize.innerText : null;
+        document.getElementById('increase-btn').addEventListener('click', function () {
+          var value = parseInt(input.value, 10), max = parseInt(input.max, 10);
+          if (value < max) input.value = value + 1;
+        });
+        document.getElementById('decrease-btn').addEventListener('click', function () {
+          var value = parseInt(input.value, 10), min = parseInt(input.min, 10);
+          if (value > min) input.value = value - 1;
+        });
 
-        if (size) {
-            var xhr = new XMLHttpRequest();
-            xhr.open("POST", "add_to_cart.php", true);
-            xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-            xhr.onreadystatechange = function() {
-                if (xhr.readyState === 4 && xhr.status === 200) {
-                    window.location.href = "cart.php";
-                }
-            };
-            xhr.send("product_id=" + productId + "&quantity=" + encodeURIComponent(quantity) + "&size=" + encodeURIComponent(size));
-        } else {
-            alert("Please select a size.");
-        }
-    }
-  </script>
-
-    
-    
-
+        cartBtn.addEventListener('click', function () {
+          if (!selected) { msg.textContent = 'Pilih ukuran dulu.'; return; }
+          cartBtn.disabled = true;
+          msg.textContent = '';
+          var xhr = new XMLHttpRequest();
+          xhr.open('POST', 'add_to_cart.php', true);
+          xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+          xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4) return;
+            if (xhr.status === 200) {
+              window.location.href = 'cart.php';
+            } else {
+              msg.textContent = 'Gagal menambahkan ke keranjang. Coba lagi.';
+              cartBtn.disabled = false;
+            }
+          };
+          xhr.send('product_id=' + productId + '&quantity=' + encodeURIComponent(input.value) + '&size=' + encodeURIComponent(selected.textContent.trim()));
+        });
+      })();
+    </script>
   </body>
 </html>
