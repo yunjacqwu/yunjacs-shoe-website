@@ -1671,7 +1671,8 @@ button.white,
 .hero-btn,
 .promo-btn,
 .checkoutBtn,
-.detail-cart-btn {
+.detail-cart-btn,
+.cart-btn {
   transition: transform var(--hover-time) var(--hover-ease), box-shadow var(--hover-time) var(--hover-ease),
     background-color var(--hover-time) var(--hover-ease), color var(--hover-time) var(--hover-ease);
 }
@@ -1687,7 +1688,8 @@ button.white:hover,
 .hero-btn:hover,
 .promo-btn:hover,
 .checkoutBtn:not(:disabled):hover,
-.detail-cart-btn:not(:disabled):hover {
+.detail-cart-btn:not(:disabled):hover,
+.cart-btn:not(:disabled):hover {
   transform: translateY(-2px);
   box-shadow: var(--hover-shadow-button);
 }

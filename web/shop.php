@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="ustyle-page.css?v=<?= filemtime(__DIR__ . '/ustyle-page.css') ?>" />
     <link rel="stylesheet" href="dropdowncat.css" />
     <link rel="stylesheet" href="products.css?v=<?= filemtime(__DIR__ . '/products.css') ?>" />
+    <link rel="stylesheet" href="page-banner.css?v=<?= filemtime(__DIR__ . '/page-banner.css') ?>" />
     <link rel="stylesheet" href="shop.css?v=<?= filemtime(__DIR__ . '/shop.css') ?>" />
   </head>
 

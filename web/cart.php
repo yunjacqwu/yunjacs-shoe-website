@@ -12,10 +12,16 @@
     exit;
   }
   include('../config.php');
-  $user_id = $_SESSION['user_id'];
+  $user_id = (int)$_SESSION['user_id'];
 
-  // Fetch cart items for the logged-in user
-  $queryCart = mysqli_stmt_get_result(db_exec($con, "SELECT * FROM cart WHERE user_id = ?", 'i', [(int)$user_id]));
+  // Cart items of the logged-in user, with the current stock of each product
+  $queryCart = mysqli_stmt_get_result(db_exec($con, "SELECT c.*, p.quantity AS stock FROM cart c LEFT JOIN products p ON p.id = c.product_id WHERE c.user_id = ? ORDER BY c.id ASC", 'i', [$user_id]));
+  $items = [];
+  $total = 0;
+  foreach($queryCart as $row) {
+      $items[] = $row;
+      $total += $row['subtotal'];
+  }
 ?>
 
 <!DOCTYPE html>
@@ -24,120 +30,147 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>yunjac's | Cart</title>
+    <title>SHOE | Cart</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <link rel="stylesheet" href="ustyle-page.css?v=<?= filemtime(__DIR__ . '/ustyle-page.css') ?>" />
     <link rel="stylesheet" href="dropdowncat.css" />
+    <link rel="stylesheet" href="page-banner.css?v=<?= filemtime(__DIR__ . '/page-banner.css') ?>" />
+    <link rel="stylesheet" href="cart.css?v=<?= filemtime(__DIR__ . '/cart.css') ?>" />
   </head>
 
-  <body>
+  <body class="cart-page">
     <?php $navActive = 'cart'; include __DIR__ . '/includes/header.php'; ?>
 
-    <section id="page-header" class="about-header">
+    <section id="page-header">
       <h2>#Cart</h2>
 
       <p>Effortless Checkout. Shop with Confidence!</p>
     </section>
-    <!-- Keranjang/Cart -->
-    <section id="cart" class="section-p1">
-        <table width="100%">
-            <thead>
-                <tr>
-                    <td>Remove</td>
-                    <td>Image</td>
-                    <td>Product</td>
-                    <td>Price</td>
-                    <td>Quantity</td>
-                    <td>Subtotal</td>
-                </tr>
-            </thead>
-            <tbody id="cart-items">
-                <?php
-                $total = 0;
-                if (mysqli_num_rows($queryCart) > 0) {
-                    while ($cartItem = mysqli_fetch_assoc($queryCart)) {
-                        $total += $cartItem['subtotal'];
-                        echo '<tr>';
-                        echo '<td><a href="#" onclick="removeProduct(' . $cartItem['id'] . ')"><i class="fa-solid fa-circle-xmark"></i></a></td>';
-                        echo '<td><img src="../adminpanel/uploads/product/' . htmlspecialchars($cartItem['image']) . '" alt="" /></td>';
-                        echo '<td>' . htmlspecialchars($cartItem['product_name']) . ' (' . htmlspecialchars($cartItem['product_size']) . ')</td>';
-                        echo '<td>Rp' . number_format($cartItem['price'], 0, ',', '.') . '</td>';
-                        echo '<td><input type="number" value="' . htmlspecialchars($cartItem['quantity']) . '" min="1" onchange="updateQuantity(' . $cartItem['id'] . ', this.value)" /></td>';
-                        echo '<td>Rp' . number_format($cartItem['subtotal'], 0, ',', '.') . '</td>';
-                        echo '</tr>';
-                    }
-                } else {
-                    echo '<tr><td colspan="6" style="text-align: center; font-weight: bold;">Anda belum memasukkan produk ke dalam keranjang.</td></tr>';
-                }
-                ?>
-            </tbody>
-        </table>
-    </section>
 
+    <main class="cart-wrap">
+      <a class="cart-btn" href="shop.php">Return to Shop</a>
 
-    <!-- Appy Coupon/Kode Discount -->
-    <section id="cart-add" class="section-p1">
-      <div id="coupon">
-        <h3>Apply Coupon</h3>
-        <div>
-          <input type="text" placeholder="Enter Your Coupon" />
-          <button class="submit">Apply</button>
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th scope="col">Remove</th>
+            <th scope="col">Image</th>
+            <th scope="col">Product</th>
+            <th scope="col">Price</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php if(!$items) { ?>
+          <tr>
+            <td colspan="6" class="cart-empty">Anda belum memasukkan produk ke dalam keranjang.</td>
+          </tr>
+          <?php } ?>
+          <?php foreach($items as $item) {
+            $qty = (int)$item['quantity'];
+            $max = max(1, (int)($item['stock'] ?? $qty));
+          ?>
+          <tr>
+            <td class="cart-remove-cell">
+              <button type="button" class="cart-remove" data-remove="<?= (int)$item['id'] ?>" aria-label="Hapus <?= htmlspecialchars($item['product_name']) ?> dari keranjang"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
+            </td>
+            <td class="cart-image"><img src="../adminpanel/uploads/product/<?= htmlspecialchars($item['image']) ?>" alt="<?= htmlspecialchars($item['product_name']) ?>" /></td>
+            <td class="cart-product" data-label="Product"><?= htmlspecialchars($item['product_name']) ?>(<?= htmlspecialchars($item['product_size']) ?>)</td>
+            <td data-label="Price">Rp<?= number_format($item['price'], 0, ',', '.') ?></td>
+            <td data-label="Quantity">
+              <div class="cart-qty" role="group" aria-label="Jumlah <?= htmlspecialchars($item['product_name']) ?>">
+                <button type="button" data-cart-id="<?= (int)$item['id'] ?>" data-quantity="<?= $qty - 1 ?>" aria-label="Kurangi jumlah"<?= $qty <= 1 ? ' disabled' : '' ?>>&minus;</button>
+                <output><?= $qty ?></output>
+                <button type="button" data-cart-id="<?= (int)$item['id'] ?>" data-quantity="<?= $qty + 1 ?>" aria-label="Tambah jumlah"<?= $qty >= $max ? ' disabled' : '' ?>>+</button>
+              </div>
+            </td>
+            <td data-label="Subtotal">Rp<?= number_format($item['subtotal'], 0, ',', '.') ?></td>
+          </tr>
+          <?php } ?>
+        </tbody>
+      </table>
+      <p class="cart-msg" id="cart-msg" role="alert"></p>
+
+      <div class="cart-bottom">
+        <div class="cart-voucher">
+          <h3>Apply Voucer</h3>
+          <form class="voucher-row" id="voucher-form">
+            <input type="text" id="voucher-input" placeholder="Enter Your Voucer" aria-label="Kode voucer" autocomplete="off" />
+            <button type="submit" class="cart-btn">Apply</button>
+          </form>
+          <p class="voucher-msg" id="voucher-msg" role="status"></p>
         </div>
-      </div>
-      <!-- Jumlah Keseluruhan dari Keranjang/Cart yang ada di atas -->
-      <div id="subtotal">
+
+        <div class="cart-totals">
           <h3>Cart Totals</h3>
           <table>
-              <tr>
-                  <td>Cart Subtotal</td>
-                  <td>Rp<?php echo number_format($total, 0, ',', '.'); ?></td>
-              </tr>
-              <tr>
-                  <td>Shipping</td>
-                  <td>Free</td>
-              </tr>
-              <tr>
-                  <td><strong>Total</strong></td>
-                  <td><strong>Rp<?php echo number_format($total, 0, ',', '.'); ?></strong></td>
-              </tr>
+            <tr>
+              <th scope="row">Cart Subtotal</th>
+              <td>Rp<?= number_format($total, 0, ',', '.') ?></td>
+            </tr>
+            <tr>
+              <th scope="row">Shipping</th>
+              <td>Free</td>
+            </tr>
+            <tr class="total">
+              <th scope="row">Total</th>
+              <td>Rp<?= number_format($total, 0, ',', '.') ?></td>
+            </tr>
           </table>
-          <button class="submit" onclick="proceedToCheckout()">Proceed to checkout</button>
+          <?php if($items) { ?>
+          <a class="cart-btn" href="checkout.php">Proceed To Checkout</a>
+          <?php } else { ?>
+          <button type="button" class="cart-btn" disabled>Proceed To Checkout</button>
+          <?php } ?>
+        </div>
       </div>
-    </section>
-    <?php include __DIR__ . '/includes/footer.php'; ?>
+    </main>
+
+    <?php $footerStyle = 'margin-top: 110px;'; include __DIR__ . '/includes/footer.php'; ?>
 
     <?php include __DIR__ . '/includes/scripts.php'; ?>
     <script>
-    function removeProduct(cartId) {
-        var xhr = new XMLHttpRequest();
-        xhr.open("POST", "remove_from_cart.php", true);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState === 4 && xhr.status === 200) {
-                location.reload();
-            }
-        };
-        xhr.send("cart_id=" + cartId);
-    }
+      (function () {
+        var msg = document.getElementById('cart-msg');
 
-    function updateQuantity(cartId, quantity) {
-        var xhr = new XMLHttpRequest();
-        xhr.open("POST", "update_cart_quantity.php", true);
-        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState === 4 && xhr.status === 200) {
-                location.reload();
-            }
-        };
-        xhr.send("cart_id=" + cartId + "&quantity=" + quantity);
-    }
-    </script>
-    <script>
-      function proceedToCheckout() {
-        window.location.href = "checkout.php";
-    }
+        // Send one change to the server, then reload so the totals are recalculated there
+        function send(url, params, button) {
+          msg.textContent = '';
+          if (button) button.disabled = true;
+          fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(params)
+          }).then(function (response) {
+            if (!response.ok) throw new Error('request failed');
+            location.reload();
+          }).catch(function () {
+            msg.textContent = 'Gagal memperbarui keranjang. Coba lagi.';
+            if (button) button.disabled = false;
+          });
+        }
+
+        document.querySelectorAll('[data-remove]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            send('remove_from_cart.php', { cart_id: btn.dataset.remove }, btn);
+          });
+        });
+
+        document.querySelectorAll('.cart-qty button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            send('update_cart_quantity.php', { cart_id: btn.dataset.cartId, quantity: btn.dataset.quantity }, btn);
+          });
+        });
+
+        // Vouchers are not available yet; say so instead of doing nothing
+        document.getElementById('voucher-form').addEventListener('submit', function (event) {
+          event.preventDefault();
+          document.getElementById('voucher-msg').textContent = 'Voucer belum tersedia saat ini.';
+        });
+      })();
     </script>
   </body>
 </html>

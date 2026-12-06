@@ -1,0 +1,31 @@
+/* Page banner (characters image), shared by the shop and cart pages. 250px tall, as in the Figma. */
+
+/* Banner: the characters image from the Figma, 250px tall */
+#page-header {
+  height: 250px;
+  padding: 0 20px;
+  background-image: url("../img/banner/b1.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+#page-header h2 {
+  margin: 0 0 6px;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+#page-header p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  #page-header { height: 180px; }
+  #page-header h2 { font-size: 36px; }
+  #page-header p { font-size: 14px; }
+}
