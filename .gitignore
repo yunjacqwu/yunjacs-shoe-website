@@ -13,3 +13,7 @@ adminpanel/node_modules/
 
 # Root npm packages (Montserrat font files are copied to css/fonts)
 node_modules/
+
+# Uploaded profile photos (the .htaccess that blocks scripts stays)
+uploads/avatars/*
+!uploads/avatars/.htaccess

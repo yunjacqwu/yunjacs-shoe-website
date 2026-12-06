@@ -23,10 +23,19 @@
   $old = $_SESSION['checkout_old'] ?? [];
   unset($_SESSION['checkout_errors'], $_SESSION['checkout_old']);
 
-  // First visit: prefill from the account
+  $provinces = include __DIR__ . '/includes/provinces.php';
+
+  // First visit: prefill from the billing details saved in Settings (they start from the account's own)
   if(!$old) {
-      $account = mysqli_fetch_assoc(mysqli_stmt_get_result(db_exec($con, "SELECT name, phone, email FROM users WHERE id = ?", 'i', [$user_id]))) ?: [];
-      $old = ['name' => $account['name'] ?? '', 'phone' => $account['phone'] ?? '', 'email' => $account['email'] ?? '', 'payment_method' => 'cod'];
+      $account = mysqli_fetch_assoc(mysqli_stmt_get_result(db_exec($con, "SELECT name, phone, email, address, city, province, postal_code, company, billing_name, billing_email, billing_phone FROM users WHERE id = ?", 'i', [$user_id]))) ?: [];
+      [$first, $last] = array_pad(explode(' ', ($account['billing_name'] ?? '') ?: ($account['name'] ?? ''), 2), 2, '');
+      $old = [
+          'first_name' => $first, 'last_name' => $last, 'company' => $account['company'] ?? '',
+          'address' => $account['address'] ?? '', 'country' => 'Indonesia', 'province' => $account['province'] ?? '', 'city' => $account['city'] ?? '', 'postal_code' => $account['postal_code'] ?? '',
+          'email' => ($account['billing_email'] ?? '') ?: ($account['email'] ?? ''),
+          'phone' => ($account['billing_phone'] ?? '') ?: ($account['phone'] ?? ''),
+          'payment_method' => 'cod',
+      ];
   }
   $val = function($key) use ($old) { return htmlspecialchars($old[$key] ?? ''); };
   $payment = $old['payment_method'] ?? 'cod';
@@ -97,36 +106,23 @@
 
         <h2>Billing Information</h2>
         <div class="field-grid">
-          <div class="field span-2">
-            <label for="name">Full name</label>
-            <input type="text" id="name" name="name" value="<?= $val('name') ?>" placeholder="Your full name" maxlength="100" autocomplete="name" required />
-          </div>
-          <div class="field span-2">
-            <label for="phone">Phone</label>
-            <input type="tel" id="phone" name="phone" value="<?= $val('phone') ?>" placeholder="Phone number" inputmode="numeric" pattern="[0-9]{10,13}" maxlength="13" autocomplete="tel" required />
-          </div>
-          <div class="field span-4">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="<?= $val('email') ?>" placeholder="Email address" maxlength="255" autocomplete="email" required />
-          </div>
-          <div class="field span-4">
-            <label for="address">Street Address</label>
-            <input type="text" id="address" name="address" value="<?= $val('address') ?>" placeholder="Street, house number, RT/RW" maxlength="255" autocomplete="street-address" required />
-          </div>
-          <div class="field span-2">
-            <label for="city">City</label>
-            <input type="text" id="city" name="city" value="<?= $val('city') ?>" placeholder="City" maxlength="100" autocomplete="address-level2" required />
-          </div>
-          <div class="field span-1">
-            <label for="province">Province</label>
-            <input type="text" id="province" name="province" value="<?= $val('province') ?>" placeholder="Province" maxlength="100" autocomplete="address-level1" required />
-          </div>
-          <div class="field span-1">
-            <label for="postal_code">Postal code</label>
-            <input type="text" id="postal_code" name="postal_code" value="<?= $val('postal_code') ?>" placeholder="12345" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required />
-          </div>
+          <?php $bf = $old; $idp = ''; include __DIR__ . '/includes/billing-fields.php'; ?>
         </div>
 
+        <input type="checkbox" id="ship_different" name="ship_different" value="1"<?= !empty($old['ship_different']) ? ' checked' : '' ?> />
+        <label for="ship_different" class="ship-label">Ship to a different address</label>
+        <div class="field-grid ship-fields">
+          <div class="field span-4"><label for="ship_address">Shipping Street Address</label><input type="text" id="ship_address" name="ship_address" value="<?= $val('ship_address') ?>" placeholder="Street, house number, RT/RW" maxlength="255" autocomplete="shipping street-address" /></div>
+          <div class="field"><label for="ship_province">States</label>
+            <div class="select-wrap"><select id="ship_province" name="ship_province">
+              <option value="">Selects</option>
+              <?php foreach($provinces as $p) { ?><option value="<?= htmlspecialchars($p) ?>"<?= ($old['ship_province'] ?? '') === $p ? ' selected' : '' ?>><?= htmlspecialchars($p) ?></option><?php } ?>
+            </select></div>
+          </div>
+          <div class="field span-2"><label for="ship_city">City</label><input type="text" id="ship_city" name="ship_city" value="<?= $val('ship_city') ?>" placeholder="City" maxlength="100" autocomplete="shipping address-level2" /></div>
+          <div class="field"><label for="ship_postal_code">Zip Code</label><input type="text" id="ship_postal_code" name="ship_postal_code" value="<?= $val('ship_postal_code') ?>" placeholder="12345" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="shipping postal-code" /></div>
+        </div>
+        <hr class="billing-divider" />
         <h2>Additional Info</h2>
         <div class="field">
           <label for="notes">Order Notes (Optional)</label>
@@ -166,6 +162,13 @@
     <?php $footerStyle = 'margin-top: 110px;'; include __DIR__ . '/includes/footer.php'; ?>
 
     <script>
+      // The shipping fields are only required while "Ship to a different address" is ticked
+      var shipBox = document.getElementById('ship_different');
+      function syncShip() {
+        ['ship_address', 'ship_province', 'ship_city', 'ship_postal_code'].forEach(function (id) { document.getElementById(id).required = shipBox.checked; });
+      }
+      if (shipBox) { shipBox.addEventListener('change', syncShip); syncShip(); }
+
       // One click only: stops a double submit from creating the order twice
       var form = document.getElementById('checkout-form');
       if (form) {

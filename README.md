@@ -29,6 +29,7 @@ PHP + MySQL online shoe store with a customer storefront (`web/`) and an admin p
    ```bash
    mysql -u root -p toko_online < migrations/001_checkout_fields.sql
    ```
+   For the saved billing address on the Settings page, also run `migrations/002_user_address.sql` the same way, `migrations/003_order_size.sql` for the shoe size shown on Order Details, and `migrations/004_user_profile.sql` for the profile photo and billing details on the Settings page. Profile photos are saved in `uploads/avatars/`. Run `migrations/005_order_billing.sql` last: it stores the billing address and company of each order (the checkout needs it).
    New installs already get these columns from `toko_online.sql`.
 5. Check the database connection in `config.php` (host, user, password, database name).
 6. Make an admin account. Register through the site, then:

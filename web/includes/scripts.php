@@ -1,13 +1,6 @@
 <?php // Shared storefront scripts (dropdowns, mobile menu). ?>
 <script src="script.js"></script>
     <script>
-    var logoutDropdown = document.getElementById("logout-dropdown");
-    logoutDropdown.addEventListener("click", function() {
-      var dropdownMenu = this.querySelector(".dropdown-menu");
-      dropdownMenu.style.display = dropdownMenu.style.display === "none" ? "block" : "none";
-    });
-    </script>
-    <script>
     document.addEventListener("DOMContentLoaded", function() {
       var categoryBtn = document.getElementById('categoryBtn');
       var categoryDropdown = document.getElementById('categoryDropdown');

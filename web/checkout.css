@@ -298,3 +298,66 @@
   .field-grid { grid-template-columns: 1fr; }
   .span-1, .span-2, .span-4 { grid-column: auto; }
 }
+
+/* Billing Information: selects, "Ship to a different address" and the divider, as in the Figma */
+.optional { color: #6b6b6b; }
+
+.field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 40px 0 16px;
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.field select:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.select-wrap { position: relative; }
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #777777;
+  border-bottom: 2px solid #777777;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+#ship_different {
+  width: 22px;
+  height: 22px;
+  margin: 24px 10px 0 0;
+  vertical-align: middle;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.ship-label {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 15px;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.ship-fields { display: none; margin-top: 20px; }
+#ship_different:checked ~ .ship-fields { display: grid; }
+
+.billing-divider {
+  margin: 32px 0 0;
+  border: none;
+  border-top: 1px solid #dddddd;
+}

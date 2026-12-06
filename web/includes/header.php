@@ -33,12 +33,8 @@
           <li id="lg-bag">
             <a class="<?= ($navActive ?? '') === 'cart' ? 'active' : '' ?>" href="cart.php"><i class="fa-solid fa-bag-shopping"></i></a>
           </li>
-          <li id="logout-dropdown">
-            <a href="#"><i class="bi bi-person-circle"></i></a>
-            <ul class="dropdown-menu">
-              <li><a href="orders.php">My Orders</a></li>
-              <li><a href="../logout.php" >Log Out</a></li>
-            </ul>
+          <li id="profile-link">
+            <a class="<?= ($navActive ?? '') === 'profile' ? 'active' : '' ?>" href="profile.php" aria-label="Profile"><i class="bi bi-person-circle"></i></a>
           </li>
           <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
         </ul>
