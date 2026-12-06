@@ -38,7 +38,7 @@
   <body class="account-page">
     <?php $navActive = 'profile'; include __DIR__ . '/includes/header.php'; ?>
 
-    <section id="page-header">
+    <section id="page-header" class="account-banner">
       <h2>#Profile</h2>
       <p>Set your profile for detail identity</p>
     </section>

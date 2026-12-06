@@ -1,0 +1,198 @@
+/* Contact page, laid out from design/Contact.png (1440px wide). Everything is scoped to .contact-page so the legacy ustyle-page.css rules do not leak in. */
+
+.contact-page {
+  font-family: "Montserrat", sans-serif;
+  color: #1c1c1c;
+}
+
+.contact-wrap {
+  box-sizing: border-box;
+  width: min(1170px, 100% - 40px);
+  margin: 0 auto;
+  padding: 78px 0 80px;
+}
+
+.contact-wrap h2,
+.contact-wrap h3 {
+  margin: 0;
+  color: #1c1c1c;
+  font-weight: 800;
+  text-align: left;
+}
+
+/* "get in touch" and the two-line heading */
+.contact-intro .eyebrow {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.contact-intro h2 {
+  margin-top: 35px;
+  max-width: 800px;
+  font-size: 44px;
+  line-height: 49px;
+}
+
+.contact-wrap .block-title {
+  margin-top: 84px;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+}
+
+/* White form card with a light border, as in the Figma */
+.message-card {
+  box-sizing: border-box;
+  margin-top: 22px;
+  padding: 60px 45px 39px 55px;
+  border: 1px solid #ececec;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.message-card h2 {
+  font-size: 40px;
+  line-height: 48px;
+}
+
+.message-card form {
+  margin-top: 27px;
+}
+
+/* Underline-only fields: the placeholder sits 35px in from the line's left end */
+.field-row {
+  height: 54px;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+.field-row input {
+  display: block;
+  width: 100%;
+  height: 53px;
+  padding: 0 35px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+  color: #1c1c1c;
+}
+
+.message-box {
+  position: relative;
+  box-sizing: border-box;
+  width: 1076px;
+  height: 213px;
+  margin: 19px 0 0 -9px;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.12);
+}
+
+.message-box textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 20px 43px;
+  border: 0;
+  outline: none;
+  resize: none;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+  color: #1c1c1c;
+}
+
+.message-box .submit {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 137px;
+  height: 50px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent, #097642);
+  color: #ffffff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.message-box .submit:hover {
+  background: #054d2a;
+}
+
+/* Head office details on the left, map on the right */
+.office {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 50px;
+}
+
+.office-info {
+  box-sizing: border-box;
+  width: 520px;
+  padding-top: 15px;
+}
+
+.office-info h3 {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.office-info ul {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.office-info li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 22px;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.office-info li i {
+  width: 49px;
+  flex: none;
+  font-size: 20px;
+  line-height: 24px;
+  padding-left: 10px;
+  box-sizing: border-box;
+}
+
+.map {
+  width: 600px;
+  height: 300px;
+  flex: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .contact-wrap { padding-top: 70px; }
+  .contact-intro h2 { font-size: 30px; line-height: 38px; }
+  .message-card { padding: 40px 20px 30px; }
+  .message-card h2 { font-size: 28px; line-height: 36px; }
+  .message-box .submit { right: 12px; }
+  .office { flex-direction: column; }
+  .office-info { width: 100%; }
+  .map { width: 100%; }
+}

@@ -55,7 +55,7 @@
   <body class="account-page">
     <?php $navActive = 'profile'; include __DIR__ . '/includes/header.php'; ?>
 
-    <section id="page-header">
+    <section id="page-header" class="account-banner">
       <h2>#OrderDetails</h2>
       <p>View your order status</p>
     </section>

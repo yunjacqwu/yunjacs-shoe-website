@@ -632,3 +632,8 @@ img.avatar { object-fit: cover; }
 .profile-role { color: #858585; }
 .billing-card .address-line { color: #777; }
 .billing-contact { color: #2a2a2a; }
+
+/* Account pages (profile, orders, order details, settings): the skyline image the owner added in img/banner (other pages keep the shared characters banner) */
+#page-header.account-banner {
+  background-image: url("../img/banner/b1%201.jpg");
+}

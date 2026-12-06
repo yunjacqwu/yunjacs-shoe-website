@@ -20,100 +20,63 @@
 
     <link rel="stylesheet" href="ustyle-page.css?v=<?= filemtime(__DIR__ . '/ustyle-page.css') ?>" />
     <link rel="stylesheet" href="dropdowncat.css" />
+    <link rel="stylesheet" href="page-banner.css?v=<?= filemtime(__DIR__ . '/page-banner.css') ?>" />
+    <link rel="stylesheet" href="contact.css?v=<?= filemtime(__DIR__ . '/contact.css') ?>" />
   </head>
 
-  <body>
+  <body class="contact-page">
     <?php $navActive = 'contact'; include __DIR__ . '/includes/header.php'; ?>
 
-    <section id="page-header" class="about-header">
-      <h2>#let's_talk</h2>
+    <section id="page-header">
+      <h2>#let’s_talk</h2>
 
-      <p>LEAVE A MESSAGE, We love to hear from you!</p>
+      <p>LEAVE A MESSAGE. We love to hear from you!</p>
     </section>
 
-    <section id="contact-details" class="section-p1">
-      <div class="details">
-        <span>GET IN TOUCH</span>
+    <main class="contact-wrap">
+      <section class="contact-intro">
+        <span class="eyebrow">get in touch</span>
         <h2>Visit one of our agency locations or contact us today</h2>
-        <h3>Head Office</h3>
-        <div>
-          <li>
-            <i class="fa-solid fa-map-location-dot"></i>
-            <p>Jl. H. Alim No.59, RT.002/RW.002, Larangan Sel., Kec. Larangan, Kota Tangerang, Banten 15154</p>
-          </li>
-          <li>
-            <i class="fa-solid fa-envelope"></i>
-            <p>contact@example.com</p>
-          </li>
-          <li>
-            <i class="fa-solid fa-phone"></i>
-            <p>contact@example.com</p>
-          </li>
-          <li>
-            <i class="fa-solid fa-clock"></i>
-            <p>Monday to Saturday: 9.00am to 16.00pm</p>
-          </li>
-        </div>
-      </div>
-      <div class="map">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d991.5370156977594!2d106.72980850118005!3d-6.244210081199828!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f1e5451f4c11%3A0x6e6cf29270b0cc18!2srumah%20pepri!5e0!3m2!1sid!2sid!4v1719071465847!5m2!1sid!2sid"
-          width="600"
-          height="450"
-          style="border: 0"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
-      </div>
-    </section>
+      </section>
 
-    <section id="form-details">
-      <form action="">
-        <span>LEAVE A MESSAGE</span>
+      <h3 class="block-title">Leave a message</h3>
+      <section class="message-card">
         <h2>We love to hear from you</h2>
-        <input type="text" placeholder="Your Name" />
-        <input type="text" placeholder="E-mail" />
-        <input type="text" placeholder="Subject" />
-        <textarea name="" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
-        <button class="submit">Submit</button>
-      </form>
+        <form action="" method="post">
+          <div class="field-row"><input type="text" placeholder="Your Name" aria-label="Your Name" /></div>
+          <div class="field-row"><input type="email" placeholder="E-mail" aria-label="E-mail" /></div>
+          <div class="field-row"><input type="text" placeholder="Subject" aria-label="Subject" /></div>
+          <div class="message-box">
+            <textarea placeholder="Your Message" aria-label="Your Message"></textarea>
+            <button class="submit" type="submit">Submit</button>
+          </div>
+        </form>
+      </section>
 
-      <div class="people">
-        <div>
-          <img src="../img/people/1.png" alt="" />
-          <p>
-            <span>M.Andika A</span> Senior Marketing Manager <br />
-            Phone: +62877 0000 0000 <br />E-mail: contact@example.com
-          </p>
+      <section class="office">
+        <div class="office-info">
+          <h3>Head Office</h3>
+          <ul>
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Jl. H. Alim No.59, RT.002/RW.002, Larangan Sel., Kec. Larangan, Kota Tangerang, Banten 15154</span></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>+62 812-3456-7890</span></li>
+            <li><i class="fa-solid fa-clock" aria-hidden="true"></i><span>Monday to Saturday: 9.00am to 16.00pm</span></li>
+          </ul>
         </div>
-        <div>
-          <img src="../img/people/2.png" alt="" />
-          <p>
-            <span>M.Febriansyah</span> Senior Marketing Manager <br />
-            Phone: +62877 0000 0000 <br />E-mail: contact@example.com
-          </p>
+        <div class="map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d991.5370156977594!2d106.72980850118005!3d-6.244210081199828!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f1e5451f4c11%3A0x6e6cf29270b0cc18!2srumah%20pepri!5e0!3m2!1sid!2sid!4v1719071465847!5m2!1sid!2sid"
+            width="600"
+            height="300"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Map of our head office"
+          ></iframe>
         </div>
-        <div>
-          <img src="../img/people/3.png" alt="" />
-          <p>
-            <span>Grilly Billy</span> Support System <br />
-            Phone: +62877 0000 0000 <br />E-mail: contact@example.com
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- <section id="newsletter" class="section-p1 section-m1">
-      <div class="newstext">
-        <h4>Sign Up For Newsletter</h4>
-        <p>Get E-mail updates about out latest shop and <span>special offers.</span></p>
-      </div>
-      <button href="../register.php" class="normal">Sign Up here</button>
-      <div class="form">
-        <input type="text" placeholder="Your email address" />
-      </div>
-    </section> -->
     <?php include __DIR__ . '/includes/footer.php'; ?>
 
     <?php include __DIR__ . '/includes/scripts.php'; ?>
