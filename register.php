@@ -27,8 +27,11 @@
     <div class="wrapper">
         <div class="container main flex-column position-relative">
             <div class="row">
-                <div class="col-md-6 side-image" style="background-image: url('img/login1.jpg')">
-                    <!-------Image-------->
+                <div class="col-md-6 side-image" aria-hidden="true">
+                    <!-------Image slideshow: crossfades through the list, see css/login.css-------->
+                    <?php foreach (['img/login.png', 'img/login1.jpg', 'img/login2.jpg', 'img/login3.jpg', 'img/login4.jpg'] as $i => $src) { ?>
+                    <span class="slide" style="--i: <?= $i ?>; background-image: url('<?= $src ?>')"></span>
+                    <?php } ?>
                 </div>
                 <div class="col-md-6 right flex-colimn">
                     <div class="input-box">

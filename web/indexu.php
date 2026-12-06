@@ -75,7 +75,7 @@
 
     <section id="banner" class="promo-banner">
       <h4>Repair Service</h4>
-      <h2>Up to 40% off - All Sneakers</h2>
+      <h2>Up to <span class="promo-accent">40% off</span> - All Sneakers</h2>
       <a class="promo-btn" href="shop.php">Explore More</a>
     </section>
 
@@ -113,7 +113,7 @@
     <section id="banner3" class="home-section">
       <a class="promo-tile bg-cool4" href="shop.php">
         <h3>SEASONAL SALE</h3>
-        <p>Winter Collection -50% 0FF</p>
+        <p>Winter Collection -50% OFF</p>
       </a>
       <a class="promo-tile bg-kd14" href="shop.php">
         <h3>NEW FOOTWEAR COLLECTION</h3>

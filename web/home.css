@@ -128,9 +128,19 @@
 }
 
 /* Banner placeholder: solid panel instead of the legacy photo background */
+/* b2.jpg is 1280x440; on desktop the banner is shorter than the legacy 40vh, so cover trims more of the top and bottom.
+   Phones keep the legacy height because the title and button need the room. */
 .home-page #banner {
-  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("../img/home/banner-airforce.png") center / cover no-repeat;
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("../img/banner/b2.jpg") center / cover no-repeat;
 }
+@media (min-width: 769px) {
+  .home-page #banner { height: 30vh; }
+}
+
+/* Figma: white Explore More button and a red "40% off" */
+.home-page #banner .promo-btn { background: #ffffff; color: #1c1c1c; }
+.home-page #banner .promo-btn:hover { background: #ececec; }
+.home-page #banner .promo-accent { color: #ef3636; }
 
 .hero-product figcaption {
   margin-top: 8px;
@@ -179,10 +189,14 @@
   font-weight: 800;
 }
 
+/* Figma: both promo rows sit in a 1170px centred column, 36px apart; the top gap follows the product grid */
 #sm-banner {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 36px;
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 20px 0 0;
 }
 
 .promo-box {
@@ -191,8 +205,8 @@
   align-items: flex-start;
   justify-content: flex-end;
   text-align: left;
-  min-height: 420px;
-  padding: 40px;
+  min-height: 317px;
+  padding: 0 33px 67px;
   color: #ffffff;
   border-radius: 12px;
   background-size: cover;
@@ -201,30 +215,31 @@
 }
 
 /* left center keeps the printed titles in the photos from being cropped */
-.bg-airmax { background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("../img/home/airmax97.png"); background-position: left center; }
-.bg-travis { background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("../img/home/jordan-travis.png"); background-position: left center; }
-.bg-cool4 { background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("../img/home/jordan-cool4.png"); }
-.bg-kd14 { background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("../img/home/kd14.png"); }
-.bg-jordan6 { background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("../img/home/jordan6.png"); }
+.bg-airmax { background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("../img/banner/b17.jpg"); background-position: left center; }
+.bg-travis { background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("../img/banner/b10.jpg"); background-position: left center; }
+.bg-cool4 { background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("../img/banner/b7.jpg"); }
+.bg-kd14 { background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("../img/banner/b4.jpg"); }
+.bg-jordan6 { background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("../img/banner/b18.jpg"); }
 
 .promo-box .promo-label { color: #d4d4d4; }
 
-/* Same side padding as #sm-banner (8%), so the two rows share left and right edges.
-   Legacy ustyle-page.css sets #banner3 to 0 80px, which made this row wider. */
+/* Both rows use the same 1170px column; legacy ustyle-page.css sets #banner3 to 0 80px, overridden here. */
 #banner3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  padding: 0 8%;
+  gap: 36px;
+  max-width: 1170px;
+  margin: 36px auto 0;
+  padding: 0;
 }
 
 .promo-tile {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-end;
-  min-height: 260px;
-  padding: 24px;
+  justify-content: flex-start;
+  min-height: 215px;
+  padding: 79px 42px 0;
   color: #ffffff;
   text-align: left;
   border-radius: 12px;
@@ -232,16 +247,25 @@
   background-position: center;
 }
 
-.promo-tile h3 {
-  margin: 0 0 6px;
-  font-size: 22px;
+/* Figma: titles about 45px; the middle tile is smaller and has a 19px left inset, the last one 31px */
+/* Legacy #banner3 h3 (15px) and p are ID-scoped, so these rules repeat the #banner3 ID to win. Sizes are the Figma text widths. */
+.home-page #banner3 .promo-tile h3 {
+  margin: 0;
+  font-size: 32px;
+  white-space: nowrap;
   font-weight: 800;
+  line-height: 40px;
 }
 
-.promo-tile p {
+.home-page #banner3 .promo-tile p {
   margin: 0;
-  font-size: 14px;
+  font-size: 17px;
+  line-height: 20px;
 }
+.home-page #banner3 .bg-kd14 { padding: 89px 19px 0; }
+.home-page #banner3 .bg-kd14 h3 { font-size: 20px; line-height: 26px; }
+.home-page #banner3 .bg-jordan6 { padding-left: 31px; }
+.home-page #banner3 .bg-jordan6 p { font-size: 15px; }
 
 .home-page .section-sub {
   margin: -28px 0 40px;
@@ -268,10 +292,17 @@
 
 /* Legacy #banner3 rules are ID-scoped and beat the rule above, so the tile text needs the same ID */
 .home-page #banner3 .promo-tile,
-.home-page #banner3 .promo-tile h3,
-.home-page #banner3 .promo-tile p {
+.home-page #banner3 .promo-tile h3 {
   color: #ffffff;
 }
+/* Figma: tile subtitles in red, and the boxes' Learn More buttons white with dark text */
+.home-page #banner3 .promo-tile p { color: #ef3636; }
+.home-page .promo-box .promo-btn { background: #ffffff; color: #1c1c1c; min-height: 50px; padding: 0 24px; font-size: 15px; font-weight: 600; }
+.home-page .promo-box .promo-btn:hover { background: #ececec; }
+/* Figma text stack (measured from the design): label, title, subtitle, button, with fixed line heights */
+.promo-box h4 { margin: 0; line-height: 24px; }
+.promo-box h2 { margin: 0 0 4px; font-size: 36px; line-height: 43px; }
+.promo-box p { margin: 0 0 14px; font-size: 14.5px; line-height: 24px; }
 
 /* Narrower windows (for example 1440 px at 125% browser zoom): smaller headline, shoe shifted right of the text */
 @media (max-width: 1280px) {
